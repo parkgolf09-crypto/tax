@@ -1,0 +1,5 @@
+{
+  "name": "Korean Tax Calculator Hub",
+  "description": "A web application that provides a central hub for various Korean tax calculators, featuring a clean, icon-based grid layout for easy navigation.",
+  "requestFramePermissions": []
+}
