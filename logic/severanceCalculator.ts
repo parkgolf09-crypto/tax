@@ -32,21 +32,12 @@ export function calculateSeverancePay(input: SeverancePayInput): SeverancePayRes
   }
   
   // Calculate the total number of days in the last 3 months before the end date
-  const periodStartDate = new Date(end);
+  const periodEndDate = new Date(end);
+  periodEndDate.setDate(periodEndDate.getDate() + 1); // Use day after retirement for calculation
+  const periodStartDate = new Date(periodEndDate);
   periodStartDate.setMonth(periodStartDate.getMonth() - 3);
   
-  // A more robust way to calculate days in the last 3 months
-  let daysInLast3Months = 0;
-  for (let i = 0; i < 3; i++) {
-    const d = new Date(end.getFullYear(), end.getMonth() - i, 0);
-    daysInLast3Months += d.getDate();
-  }
-
-  // A simple average if specific days aren't reliable
-  if (daysInLast3Months < 88 || daysInLast3Months > 94) {
-      daysInLast3Months = (end.getTime() - periodStartDate.getTime()) / (1000 * 3600 * 24);
-  }
-
+  const daysInLast3Months = (periodEndDate.getTime() - periodStartDate.getTime()) / (1000 * 3600 * 24);
   
   const averageDailyWage = totalWagesForAvg / (daysInLast3Months > 0 ? daysInLast3Months : 91);
 

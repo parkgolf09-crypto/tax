@@ -13,7 +13,7 @@ export interface UnemploymentBenefitResult {
 // 2025년 기준
 const DAILY_CAP = 66000;
 const DAILY_FLOOR_RATE = 0.8;
-const MINIMUM_WAGE_HOURLY = 9860; // 2024년 기준, 2025년 변동 가능
+const MINIMUM_WAGE_HOURLY = 10030; // 2025년 기준
 
 const getBenefitDays = (age: number, period: number): number => {
   const isOver50 = age >= 50;

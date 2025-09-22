@@ -47,7 +47,7 @@ const CorporateTaxForm: React.FC<FormProps> = ({ isAdminMode, adSlot }) => {
       const calculatedResults = calculateCorporateTax(incomeNum);
       setResults(calculatedResults);
 
-      const text = `과세표준 ${formatCurrency(incomeNum)}의 예상 법인세는 ${formatCurrency(calculatedResults.taxAmount)} 입니다.`;
+      const text = `과세표준 ${formatCurrency(incomeNum)}의 예상 법인세(지방세 포함)는 ${formatCurrency(calculatedResults.taxAmount)} 입니다.`;
       setResultText(text);
     } catch (err) {
       setError('계산 중 오류가 발생했습니다. 입력값을 확인해주세요.');
@@ -91,13 +91,13 @@ const CorporateTaxForm: React.FC<FormProps> = ({ isAdminMode, adSlot }) => {
       {results && (
         <ResultPanel>
           <div className="text-center">
-             <p className="text-gray-600">예상 법인세</p>
+             <p className="text-gray-600">예상 법인세 (지방소득세 포함)</p>
              <p className="text-2xl font-bold text-blue-600">{formatCurrency(results.taxAmount)}</p>
           </div>
           <div className="border-t pt-4 space-y-2">
             <div className="flex justify-between text-sm">
-                <span className="text-gray-500">적용 세율</span>
-                <span className="font-medium">{results.taxRate * 100}%</span>
+                <span className="text-gray-500">적용 세율 구간</span>
+                <span className="font-medium">{results.taxRate}</span>
             </div>
           </div>
           {resultText && <ShareResult resultText={resultText} />}

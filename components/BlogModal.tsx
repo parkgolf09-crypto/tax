@@ -10,6 +10,22 @@ interface BlogModalProps {
   onClose: () => void;
 }
 
+// Sanity GROQ 쿼리:
+// - _type이 'post'인 문서만 선택합니다.
+// - publishedAt 필드가 현재 시간(now())보다 이전인 (이미 발행된) 문서만 필터링합니다.
+// - publishedAt 필드를 기준으로 내림차순(최신순)으로 정렬합니다.
+const PUBLISHED_POSTS_QUERY = `
+  *[_type == "post" && publishedAt < now()] | order(publishedAt desc) {
+    _id,
+    title,
+    slug,
+    mainImage,
+    excerpt,
+    body,
+    publishedAt
+  }
+`;
+
 const BlogModal: React.FC<BlogModalProps> = ({ isOpen, onClose }) => {
   const [posts, setPosts] = useState<SanityPost[]>([]);
   const [selectedPost, setSelectedPost] = useState<SanityPost | null>(null);
@@ -23,17 +39,7 @@ const BlogModal: React.FC<BlogModalProps> = ({ isOpen, onClose }) => {
       setError(false);
       setSelectedPost(null); // Reset post selection when modal opens
       
-      const query = `*[_type == "post" && publishedAt < now()]{
-        _id,
-        title,
-        slug,
-        mainImage,
-        excerpt,
-        body,
-        publishedAt
-      } | order(publishedAt desc)`;
-
-      sanityClient.fetch<SanityPost[]>(query)
+      sanityClient.fetch<SanityPost[]>(PUBLISHED_POSTS_QUERY)
         .then((data) => {
           setPosts(data);
           setLoading(false);

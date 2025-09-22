@@ -18,6 +18,8 @@ import AdsensePlaceholder from './components/AdsensePlaceholder';
 import InfoModal from './components/InfoModal';
 import BlogModal from './components/BlogModal';
 import ScheduledPostUploader from './components/ScheduledPostUploader';
+import Snowfall from './components/Snowfall';
+import SantaSleigh from './components/SantaSleigh';
 
 // TypeScript declaration for the Kakao SDK
 declare global {
@@ -183,29 +185,103 @@ function App() {
 
   return (
     <>
-      <div className="bg-gray-50 min-h-screen text-[#2a3b4d]">
+      <Snowfall />
+      <SantaSleigh />
+      <style>{`
+        @keyframes shimmer {
+          0% { background-position: -200% center; }
+          100% { background-position: 200% center; }
+        }
+        @keyframes sparkle {
+          0%, 100% { transform: scale(0) rotate(0deg); opacity: 0; }
+          50% { transform: scale(1) rotate(180deg); opacity: 1; }
+          60%, 90% { opacity: 0; }
+        }
+        .sparkle {
+          position: absolute;
+          width: 5px;
+          height: 5px;
+          background-color: #FBBF24; /* amber-400 */
+          border-radius: 50%;
+          box-shadow: 0 0 8px 2px #FBBF24;
+          animation: sparkle 2.5s linear infinite;
+          pointer-events: none;
+          z-index: 20;
+        }
+
+        /* Snowfall Animation */
+        .snowfall-container {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          pointer-events: none;
+          z-index: 9998; /* High z-index, but below modals */
+          overflow: hidden;
+        }
+        .snowflake {
+          position: absolute;
+          top: -20px;
+          color: white;
+          user-select: none;
+          animation-name: fall;
+          animation-timing-function: linear;
+          animation-iteration-count: infinite;
+          text-shadow: 0 0 5px #00000033;
+        }
+        @keyframes fall {
+          to {
+            transform: translateY(105vh);
+          }
+        }
+        
+        /* Santa Sleigh Animation */
+        .santa-sleigh-container {
+          position: fixed;
+          top: 50px;
+          left: -200px; /* Start off-screen */
+          z-index: 9999;
+          pointer-events: none;
+          animation: fly-across 25s linear infinite;
+          animation-delay: 3s;
+        }
+        @keyframes fly-across {
+          0% {
+            transform: translateX(0) translateY(0);
+          }
+          100% {
+            transform: translateX(calc(100vw + 200px)) translateY(-40px);
+          }
+        }
+      `}</style>
+      <div className="bg-green-50 min-h-screen text-[#2a3b4d]">
         <div className="max-w-7xl mx-auto p-4 sm:p-6 md:p-8">
             <nav className="flex justify-end items-center gap-4 mb-4 border-b pb-2">
                 <button 
                     onClick={() => setIsBlogOpen(true)}
-                    className="text-sm font-semibold text-white bg-green-600 px-3 py-1.5 rounded-md hover:bg-green-700 transition-all shadow-sm"
+                    className="text-sm font-semibold text-white bg-red-600 px-3 py-1.5 rounded-md hover:bg-red-700 transition-all shadow-sm"
                 >
                     블로그
                 </button>
-                <button onClick={() => handleOpenInfoModal('About Us', aboutUsContent)} className="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">
+                <button onClick={() => handleOpenInfoModal('About Us', aboutUsContent)} className="text-sm font-medium text-gray-600 hover:text-red-600 transition-colors">
                     About Us
                 </button>
-                <button onClick={() => handleOpenInfoModal('Contact Us', contactUsContent)} className="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">
+                <button onClick={() => handleOpenInfoModal('Contact Us', contactUsContent)} className="text-sm font-medium text-gray-600 hover:text-red-600 transition-colors">
                     Contact Us
                 </button>
-                <button onClick={() => handleOpenInfoModal('Privacy Policy', privacyPolicyContent)} className="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">
+                <button onClick={() => handleOpenInfoModal('Privacy Policy', privacyPolicyContent)} className="text-sm font-medium text-gray-600 hover:text-red-600 transition-colors">
                     Privacy Policy
                 </button>
             </nav>
             <header className="text-center pt-4 pb-8 sm:pt-6 sm:pb-12">
-                <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-800">
-                    소득세 계산기 허브
-                </h1>
+                <div className="flex justify-center items-center gap-4">
+                    <span className="text-3xl sm:text-4xl md:text-5xl" role="img" aria-label="Christmas Tree">🎄</span>
+                    <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 drop-shadow-md bg-[length:200%_auto] animate-[shimmer_3s_linear_infinite]">
+                        소득세 계산기 허브
+                    </h1>
+                    <span className="text-3xl sm:text-4xl md:text-5xl" role="img" aria-label="Christmas Tree">🎄</span>
+                </div>
                 <p className="mt-3 text-base sm:text-lg text-gray-500">
                     다양한 소득세 및 급여 관련 계산을 한 곳에서 쉽고 편리하게 계산해보세요.
                 </p>

@@ -11,7 +11,7 @@ export interface SalaryCalculationResult {
   monthlySalary: number;
 }
 
-// 2025년 기준 근로소득공제
+// 2024년 기준 근로소득공제 (2025년에도 동일 적용)
 export function getEarnedIncomeDeduction(annualSalary: number): number {
   if (annualSalary <= 5000000) {
     return annualSalary * 0.7;
@@ -28,17 +28,17 @@ export function getEarnedIncomeDeduction(annualSalary: number): number {
   return 14750000 + (annualSalary - 100000000) * 0.02;
 }
 
-// 2025년 기준 소득세 (과세표준 기준)
+// 2024년 기준 소득세 (과세표준 기준) (2025년에도 동일 적용)
 export function getAnnualTax(taxBase: number): number {
     if (taxBase <= 0) return 0;
-    if (taxBase <= 12000000) return taxBase * 0.06;
-    if (taxBase <= 46000000) return taxBase * 0.15 - 1080000;
-    if (taxBase <= 88000000) return taxBase * 0.24 - 5220000;
-    if (taxBase <= 150000000) return taxBase * 0.35 - 14900000;
-    if (taxBase <= 300000000) return taxBase * 0.38 - 19400000;
-    if (taxBase <= 500000000) return taxBase * 0.40 - 25400000;
-    if (taxBase <= 1000000000) return taxBase * 0.42 - 35400000;
-    return taxBase * 0.45 - 65400000;
+    if (taxBase <= 14000000) return taxBase * 0.06;
+    if (taxBase <= 50000000) return 840000 + (taxBase - 14000000) * 0.15;
+    if (taxBase <= 88000000) return 6240000 + (taxBase - 50000000) * 0.24;
+    if (taxBase <= 150000000) return 15360000 + (taxBase - 88000000) * 0.35;
+    if (taxBase <= 300000000) return 37060000 + (taxBase - 150000000) * 0.38;
+    if (taxBase <= 500000000) return 94060000 + (taxBase - 300000000) * 0.40;
+    if (taxBase <= 1000000000) return 174060000 + (taxBase - 500000000) * 0.42;
+    return 384060000 + (taxBase - 1000000000) * 0.45;
 }
 
 
@@ -59,15 +59,15 @@ export function calculateSalaryDetails(
 
   const monthlySalary = annualSalary / 12;
 
-  // 4대보험 (4 Major Insurances) - Based on 2025 rates
-  const pensionBase = Math.max(370000, Math.min(monthlySalary, 5535000));
+  // 4대보험 (4 Major Insurances) - 2024년 7월 기준
+  const pensionBase = Math.max(390000, Math.min(monthlySalary, 6170000));
   const nationalPension = Math.floor((pensionBase * 0.045) / 10) * 10;
   
   const healthInsurance = Math.floor((monthlySalary * 0.03545) / 10) * 10;
   const longTermCare = Math.floor((healthInsurance * 0.1295) / 10) * 10;
   const employmentInsurance = Math.floor((monthlySalary * 0.009) / 10) * 10;
 
-  // 소득세 (Income Tax) - 2025 rates
+  // 소득세 (Income Tax)
   const earnedIncomeDeduction = getEarnedIncomeDeduction(annualSalary);
   const personalDeduction = numDependents * 1500000;
   const insuranceDeductions = (nationalPension + healthInsurance + longTermCare + employmentInsurance) * 12;

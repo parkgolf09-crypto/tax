@@ -4,29 +4,21 @@ export interface ParentalLeaveResult {
   totalBenefit12Months: number;
 }
 
-// 2025년 기준
-const RATE_FIRST_3_MONTHS = 0.8;
-const CAP_FIRST_3_MONTHS = 1500000;
-const FLOOR_FIRST_3_MONTHS = 700000;
-
-const RATE_AFTER_3_MONTHS = 0.5;
-const CAP_AFTER_3_MONTHS = 1200000;
-const FLOOR_AFTER_3_MONTHS = 700000;
+// 2024년 이후 기준 (전 기간 동일)
+const BENEFIT_RATE = 0.8;
+const MONTHLY_CAP = 1500000;
+const MONTHLY_FLOOR = 700000;
 
 export function calculateParentalLeaveBenefits(monthlyOrdinaryWage: number): ParentalLeaveResult {
-  // 1~3개월 급여
-  const first3MonthsCalc = monthlyOrdinaryWage * RATE_FIRST_3_MONTHS;
-  const monthlyBenefitFirst3Months = Math.max(FLOOR_FIRST_3_MONTHS, Math.min(first3MonthsCalc, CAP_FIRST_3_MONTHS));
-
-  // 4~12개월 급여
-  const after3MonthsCalc = monthlyOrdinaryWage * RATE_AFTER_3_MONTHS;
-  const monthlyBenefitAfter3Months = Math.max(FLOOR_AFTER_3_MONTHS, Math.min(after3MonthsCalc, CAP_AFTER_3_MONTHS));
   
-  const totalBenefit12Months = (monthlyBenefitFirst3Months * 3) + (monthlyBenefitAfter3Months * 9);
+  const calculatedBenefit = monthlyOrdinaryWage * BENEFIT_RATE;
+  const monthlyBenefit = Math.max(MONTHLY_FLOOR, Math.min(calculatedBenefit, MONTHLY_CAP));
+
+  const totalBenefit12Months = monthlyBenefit * 12;
 
   return {
-    monthlyBenefitFirst3Months,
-    monthlyBenefitAfter3Months,
+    monthlyBenefitFirst3Months: monthlyBenefit,
+    monthlyBenefitAfter3Months: monthlyBenefit,
     totalBenefit12Months,
   };
 }

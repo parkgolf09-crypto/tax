@@ -1,3 +1,4 @@
+
 export interface InsuranceBreakdown {
     label: string;
     employee: number;
@@ -18,8 +19,8 @@ export interface FourMajorInsurancesResult {
 }
 
 export function calculateFourMajorInsurances(monthlySalary: number): FourMajorInsurancesResult {
-    // 국민연금 (National Pension) - 9% total
-    const pensionBase = Math.max(370000, Math.min(monthlySalary, 5535000));
+    // 국민연금 (National Pension) - 9% total (2024년 7월 기준)
+    const pensionBase = Math.max(390000, Math.min(monthlySalary, 6170000));
     const nationalPensionEmployee = Math.floor((pensionBase * 0.045) / 10) * 10;
     const nationalPensionEmployer = Math.floor((pensionBase * 0.045) / 10) * 10;
 

@@ -5,7 +5,7 @@ export interface MaternityLeaveResult {
 }
 
 // 2025년 기준
-const GOV_SUPPORT_CAP_MONTHLY = 2100000; // 정부지원 상한액 (월)
+const GOV_SUPPORT_CAP_MONTHLY = 2200000; // 정부지원 상한액 (월)
 
 export function calculateMaternityLeaveBenefits(monthlyOrdinaryWage: number): MaternityLeaveResult {
   // 최초 60일: 회사에서 통상임금 100% 지급
