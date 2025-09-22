@@ -20,6 +20,7 @@ import BlogModal from './components/BlogModal';
 import ScheduledPostUploader from './components/ScheduledPostUploader';
 import Snowfall from './components/Snowfall';
 import SantaSleigh from './components/SantaSleigh';
+import './index.css'; // Add this line to import the main CSS
 
 // TypeScript declaration for the Kakao SDK
 declare global {
