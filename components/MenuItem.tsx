@@ -1,4 +1,3 @@
-
 import React from 'react';
 import type { MenuItemData } from '../types';
 
@@ -16,33 +15,39 @@ const MenuItem: React.FC<MenuItemProps> = ({ item, onItemClick }) => {
   const isDisabled = !!item.disabled;
 
   return (
-    <div 
-      className={`group relative bg-white hover:bg-gray-50 p-4 rounded-2xl transition-all duration-200 ease-out flex flex-col items-center justify-center aspect-square border border-gray-200/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2
-        ${isDisabled 
-          ? 'cursor-not-allowed opacity-60' 
-          : 'cursor-pointer hover:border-gray-300 hover:shadow-md active:scale-[0.98]'
-        }`}
+    <button
+      type="button"
       onClick={handleClick}
-      role="button"
-      tabIndex={isDisabled ? -1 : 0}
-      onKeyDown={(e) => !isDisabled && (e.key === 'Enter' || e.key === ' ') && handleClick()}
+      disabled={isDisabled}
+      className={`group w-full flex items-center gap-3.5 bg-white px-4 py-3.5 rounded-xl border border-gray-200/80 text-left transition-all duration-150
+        ${isDisabled
+          ? 'cursor-not-allowed opacity-50'
+          : 'cursor-pointer hover:border-gray-300 hover:shadow-sm active:bg-gray-50 active:scale-[0.99]'
+        }`}
       aria-label={`${item.label} 계산기`}
       aria-disabled={isDisabled}
     >
-      {item.badge && (
-        <span className="absolute top-1 right-1 bg-gray-700 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-md z-10">
-          {item.badge}
-        </span>
-      )}
-      <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-2 transition-transform duration-200 ${!isDisabled ? 'group-hover:scale-105' : ''} ${item.color}`}>
-        <div className="w-8 h-8 text-white">
-          {item.icon}
-        </div>
-      </div>
-      <span className="font-semibold text-center text-xs sm:text-sm text-gray-700 transition-colors duration-200 leading-snug">
+      <span className={`relative w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${item.color}`}>
+        <span className="w-6 h-6 text-white">{item.icon}</span>
+        {item.badge && (
+          <span className="absolute -top-1.5 -right-1.5 bg-gray-800 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full shadow">
+            {item.badge}
+          </span>
+        )}
+      </span>
+      <span className="flex-1 min-w-0 text-[16px] font-semibold text-gray-800 leading-snug">
         {item.label}
       </span>
-    </div>
+      {!isDisabled && (
+        <svg
+          className="w-5 h-5 text-gray-300 group-hover:text-gray-400 shrink-0 transition-colors"
+          viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"
+          strokeLinecap="round" strokeLinejoin="round" aria-hidden
+        >
+          <path d="m9 6 6 6-6 6" />
+        </svg>
+      )}
+    </button>
   );
 };
 
