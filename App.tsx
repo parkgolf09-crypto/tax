@@ -303,7 +303,7 @@ function App() {
           z-index: 20;
         }
       `}</style>
-      <div className="bg-[#f6f6f4] min-h-screen text-[#1c1c1e]">
+      <div className="min-h-screen text-[#1c1c1e]">
         <div className="max-w-3xl mx-auto p-4 sm:p-6">
             <header className="relative text-center pt-4 pb-8 sm:pt-6 sm:pb-10 overflow-hidden">
                 <GridPattern width={28} height={28} className="text-slate-300/40" />

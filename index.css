@@ -12,6 +12,25 @@
   --toss-ink: #2a3b4d;
   --toss-sub: #6b7280;
   --toss-line: #e5e7eb;
+
+  /* genai-legoarch design tokens (frontend/src/styles/tokens.css 포팅) */
+  --surface: #f4f5f2;
+  --elevated: #ffffff;
+  --sunken: #e7e9e4;
+  --ink: #20262b;
+  --muted: #5a6168;
+  --border: #d8dbd3;
+  --border-strong: #c4c8cb;
+  --plate-edge: #cfd2cb;
+  --brand-blue: #1e5aa8;
+  --brand-red: #c91a09;
+  --brand-yellow: #f6c700;
+  --r: 6px;
+  --shadow-plate: inset 0 2px 0 rgba(255,255,255,.85), 0 6px 0 var(--plate-edge), 0 16px 24px rgba(20,30,25,.13);
+  --shadow-plate-hover: inset 0 2px 0 rgba(255,255,255,.85), 0 7px 0 var(--plate-edge), 0 20px 28px rgba(20,30,25,.16);
+  --shadow-plate-press: inset 0 1px 0 rgba(255,255,255,.7), 0 2px 0 var(--plate-edge), 0 6px 12px rgba(20,30,25,.10);
+  --shadow-brick: inset 0 2px 0 rgba(255,255,255,.45), 0 4px 0 rgba(0,0,0,.22);
+  --shadow-pop: 0 8px 30px rgba(20,30,25,.20);
 }
 
 html {
@@ -23,9 +42,21 @@ body {
   font-size: 16px;
   line-height: 1.95;
   letter-spacing: 0.5px;
-  color: var(--toss-ink);
+  color: var(--ink);
+  background: var(--surface);
   /* 토스 웹뷰 하단 홈 인디케이터 영역 확보 */
   padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ── 레고 플레이트 카드 (genai-legoarch --shadow-plate) ── */
+.brick-card {
+  box-shadow: var(--shadow-plate);
+}
+.brick-card:hover {
+  box-shadow: var(--shadow-plate-hover);
+}
+.brick-card:active {
+  box-shadow: var(--shadow-plate-press);
 }
 
 /* ── 앱형 산세리프 (토스·삼쩜삼 계열) ── */

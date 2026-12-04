@@ -7,15 +7,6 @@ interface MenuItemProps {
   onItemClick: (item: MenuItemData) => void;
 }
 
-// genai-legoarch tokens: 8px grid / 6px fillet / matte-ABS elevation
-// (inset top highlight + grounded hard-offset shadow + soft ambient)
-const CARD_SHADOW =
-  'shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_1px_2px_rgba(16,24,40,0.05),0_4px_0_-1px_rgba(16,24,40,0.05),0_14px_28px_-16px_rgba(16,24,40,0.2)]';
-const CARD_SHADOW_HOVER =
-  'hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_2px_4px_rgba(16,24,40,0.07),0_5px_0_-1px_rgba(16,24,40,0.06),0_18px_32px_-16px_rgba(16,24,40,0.24)]';
-const CARD_SHADOW_PRESS =
-  'active:shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_1px_2px_rgba(16,24,40,0.05),0_1px_0_-1px_rgba(16,24,40,0.05)]';
-
 const MenuItem: React.FC<MenuItemProps> = ({ item, onItemClick }) => {
   const handleClick = () => {
     if (item.disabled) return;
@@ -29,10 +20,10 @@ const MenuItem: React.FC<MenuItemProps> = ({ item, onItemClick }) => {
       type="button"
       onClick={handleClick}
       disabled={isDisabled}
-      className={`group relative w-full flex items-center gap-4 bg-white px-6 py-4 rounded-md border border-gray-200/80 text-left transition-all duration-150 ${CARD_SHADOW}
+      className={`group relative w-full flex items-center gap-4 bg-white px-6 py-4 rounded-md border border-gray-200/80 text-left transition-all duration-150 brick-card
         ${isDisabled
           ? 'cursor-not-allowed opacity-50'
-          : `cursor-pointer hover:border-gray-300 ${CARD_SHADOW_HOVER} active:translate-y-[2px] ${CARD_SHADOW_PRESS}`
+          : 'cursor-pointer hover:border-gray-300 active:translate-y-[2px]'
         }`}
       aria-label={`${item.label} 계산기`}
       aria-disabled={isDisabled}
