@@ -178,6 +178,14 @@ function App() {
     setInfoModal({ isOpen: false, title: '', content: null });
   };
 
+  // ?calc=<id> 딥링크 — 계산기를 바로 연다 (스크린샷·외부 링크용)
+  useEffect(() => {
+    const calcId = new URLSearchParams(window.location.search).get('calc');
+    if (!calcId) return;
+    const item = allItems.find((i) => i.id === calcId);
+    if (item) setModalState({ isOpen: true, calculator: item });
+  }, []);
+
   useEffect(() => {
     if (window.Kakao && !window.Kakao.isInitialized()) {
       try {
