@@ -4,6 +4,7 @@ import { sanityClient } from '../sanity/client';
 import { urlFor } from '../sanity/image';
 import type { SanityPost } from '../types';
 import { BackArrowIcon, CloseIcon } from './Icons';
+import { isInTossApp } from '../utils/toss';
 
 interface BlogModalProps {
   isOpen: boolean;
@@ -58,6 +59,8 @@ const BlogModal: React.FC<BlogModalProps> = ({ isOpen, onClose }) => {
       setSelectedPost(null);
   }
 
+  const inToss = isInTossApp();
+
   const portableTextComponents = {
     types: {
       image: ({ value }: { value: any }) => (
@@ -68,6 +71,12 @@ const BlogModal: React.FC<BlogModalProps> = ({ isOpen, onClose }) => {
         />
       ),
     },
+    // 토스 앱 안에서는 외부 링크 정책상 본문 하이퍼링크를 일반 텍스트로 내린다
+    marks: inToss
+      ? {
+          link: ({ children }: { children?: React.ReactNode }) => <span>{children}</span>,
+        }
+      : undefined,
   };
 
   const renderContent = () => {
@@ -89,6 +98,7 @@ const BlogModal: React.FC<BlogModalProps> = ({ isOpen, onClose }) => {
                     {window.location.origin}
                 </code>
             </div>
+            {!inToss && (
             <a 
               href="https://www.sanity.io/organizations/o5yBW0nVV/project/1imldot1/api" 
               target="_blank" 
@@ -97,6 +107,7 @@ const BlogModal: React.FC<BlogModalProps> = ({ isOpen, onClose }) => {
             >
               Sanity API 설정 바로가기
             </a>
+            )}
         </div>
       );
     }
@@ -156,7 +167,7 @@ const BlogModal: React.FC<BlogModalProps> = ({ isOpen, onClose }) => {
   
   return (
     <div 
-      className="fixed inset-0 bg-black bg-opacity-60 z-50 flex justify-center items-center p-4"
+      className="fixed inset-0 bg-black bg-opacity-60 z-50 flex justify-center items-end sm:items-center p-0 sm:p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -164,7 +175,7 @@ const BlogModal: React.FC<BlogModalProps> = ({ isOpen, onClose }) => {
     >
       <div 
         ref={modalRef}
-        className="bg-white rounded-xl shadow-2xl w-full max-w-4xl h-[90vh] relative animate-fade-in-up flex flex-col"
+        className="bg-white shadow-2xl w-full sm:max-w-4xl h-[100dvh] sm:h-[90vh] relative animate-fade-in-up flex flex-col rounded-none sm:rounded-xl"
         onClick={(e) => e.stopPropagation()}
       >
         <header className="flex-shrink-0 flex items-center justify-between p-4 border-b border-gray-200 sticky top-0 bg-white z-10 rounded-t-xl">

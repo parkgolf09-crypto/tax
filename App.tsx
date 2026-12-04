@@ -13,12 +13,13 @@ import {
 } from './components/Icons';
 import EmbedInstructions from './components/EmbedInstructions';
 import MenuDisplay from './components/MenuDisplay';
+import MenuItem from './components/MenuItem';
 import type { MenuCategory } from './types';
 import InfoModal from './components/InfoModal';
 import BlogModal from './components/BlogModal';
 import ScheduledPostUploader from './components/ScheduledPostUploader';
+import HookAudioButton from './components/HookAudioButton';
 import './index.css'; // Add this line to import the main CSS
-import { isInTossApp } from './utils/toss';
 
 // TypeScript declaration for the Kakao SDK
 declare global {
@@ -89,10 +90,21 @@ const menuCategories: MenuCategory[] = [
     { title: "육아 관련 계산기", items: childcareCalculators },
 ];
 
+const RECENT_KEY = 'taxhub-recent';
+const MAX_RECENT = 6;
+
 function App() {
   const [modalState, setModalState] = useState<{ isOpen: boolean; calculator: MenuItemData | null }>({
     isOpen: false,
     calculator: null,
+  });
+  const [recentIds, setRecentIds] = useState<string[]>(() => {
+    try {
+      const raw = localStorage.getItem(RECENT_KEY);
+      return raw ? (JSON.parse(raw) as string[]) : [];
+    } catch {
+      return [];
+    }
   });
   
   const [isBlogOpen, setIsBlogOpen] = useState(false);
@@ -103,10 +115,14 @@ function App() {
     title: string;
     content: ReactNode;
   }>({ isOpen: false, title: '', content: null });
-  const inTossApp = isInTossApp();
   
   const handleMenuItemClick = (item: MenuItemData) => {
     if (item.disabled) return;
+    setRecentIds((prev) => {
+      const next = [item.id, ...prev.filter((id) => id !== item.id)].slice(0, MAX_RECENT);
+      try { localStorage.setItem(RECENT_KEY, JSON.stringify(next)); } catch {}
+      return next;
+    });
     setModalState({ isOpen: true, calculator: item });
   };
   
@@ -210,14 +226,12 @@ function App() {
       <div className="bg-green-50 min-h-screen text-[#2a3b4d]">
         <div className="max-w-3xl mx-auto p-4 sm:p-6">
             <nav className="flex justify-end items-center gap-4 mb-4 border-b pb-2">
-                {!inTossApp && (
                 <button 
                     onClick={() => setIsBlogOpen(true)}
                     className="text-sm font-semibold text-white bg-red-600 px-3 py-1.5 rounded-md hover:bg-red-700 transition-all shadow-sm"
                 >
                     블로그
                 </button>
-                )}
                 <button onClick={() => handleOpenInfoModal('About Us', aboutUsContent)} className="text-sm font-medium text-gray-600 hover:text-red-600 transition-colors">
                     About Us
                 </button>
@@ -235,6 +249,9 @@ function App() {
                 <p className="mt-3 text-[15px] text-gray-500">
                     31가지 세금·급여 계산을 한 곳에서, 가입 없이 바로 계산해보세요.
                 </p>
+                <div className="mt-3 flex justify-center">
+                    <HookAudioButton hookId="app-title" />
+                </div>
             </header>
             
             {isAdminMode && <ScheduledPostUploader />}
@@ -242,6 +259,20 @@ function App() {
             
             <div className="flex flex-col gap-8 pt-6">
                 <main className="w-full">
+                    {recentIds.length > 0 && (
+                        <section className="mb-8">
+                            <h2 className="toss-section-title text-gray-800 mb-4 pb-2 border-b-2 border-gray-200">
+                                최근 사용
+                            </h2>
+                            <div className="grid grid-cols-3 sm:grid-cols-4 gap-[22px]">
+                                {recentIds.map((id) => {
+                                    const item = menuCategories.flatMap((c) => c.items).find((i) => i.id === id);
+                                    if (!item) return null;
+                                    return <MenuItem key={item.id} item={item} onItemClick={handleMenuItemClick} />;
+                                })}
+                            </div>
+                        </section>
+                    )}
                     <MenuDisplay 
                         categories={menuCategories} 
                         onItemClick={handleMenuItemClick}

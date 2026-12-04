@@ -34,6 +34,7 @@ import AnnualLeaveCalculatorForm from './AnnualLeaveCalculatorForm';
 import AnnualLeaveAllowanceForm from './AnnualLeaveAllowanceForm';
 import WeeklyHolidayAllowanceForm from './WeeklyHolidayAllowanceForm';
 import OrdinaryWageForm from './OrdinaryWageForm';
+import HookAudioButton from './HookAudioButton';
 
 
 interface CalculatorModalProps {
@@ -190,6 +191,8 @@ const CalculatorModal: React.FC<CalculatorModalProps> = ({ isOpen, onClose, calc
             </div>
             <h2 id="calculator-title" className="toss-section-title text-[#2a3b4d]">{calculator.label}</h2>
           </div>
+          <div className="flex items-center gap-2">
+            <HookAudioButton hookId={calculator.id} />
           <button 
             onClick={onClose} 
             className="flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-800 transition-colors px-3 py-1.5 rounded-md hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
@@ -198,6 +201,7 @@ const CalculatorModal: React.FC<CalculatorModalProps> = ({ isOpen, onClose, calc
             <BackArrowIcon />
             뒤로가기
           </button>
+          </div>
         </header>
         <main className="p-[26px] overflow-y-auto">
           {renderCalculatorForm()}

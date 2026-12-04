@@ -1,0 +1,13 @@
+{
+  "app-title": { "title": "소득세 계산기 허브", "text": "연말정산 환급금, 솔직히 얼마인지 모르시죠?", "file": "hook-app-title.mp3", "duration": 3.77 },
+  "earned-income": { "title": "근로소득세", "text": "월급에서 떼이는 세금, 연말에 돌려받을 수 있어요.", "file": "hook-earned-income.mp3" },
+  "insurance": { "title": "4대보험", "text": "내 월급에서 빠지는 4대보험, 정확히 얼마인지 아세요?", "file": "hook-insurance.mp3" },
+  "corporate": { "title": "법인세", "text": "법인 운영 중인데 법인세 계산, 감이 안 오시죠?", "file": "hook-corporate.mp3" },
+  "comprehensive-income": { "title": "종합소득세", "text": "프리랜서라면 5월 종합소득세 신고, 놓치기 쉬워요.", "file": "hook-comprehensive-income.mp3" },
+  "comprehensive-income-surtax": { "title": "종합소득세 가산세", "text": "신고 기한 놓쳐서 가산세 물기 전에 확인해 보세요.", "file": "hook-comprehensive-income-surtax.mp3" },
+  "stock-transfer": { "title": "주식 양도소득세", "text": "해외주식 팔아서 번 돈, 세금은 따로 계산해야 해요.", "file": "hook-stock-transfer.mp3" },
+  "capital-gains": { "title": "양도소득세", "text": "부동산 팔 때 양도소득세, 미리 계산해 두면 좋아요.", "file": "hook-capital-gains.mp3" },
+  "severance-income-tax": { "title": "퇴직소득세", "text": "퇴직금에서 세금 얼마나 빠지는지, 미리 알아두세요.", "file": "hook-severance-income-tax.mp3" },
+  "pension-income": { "title": "연금소득세", "text": "연금 수령할 때 세금, 예상보다 복잡해요.", "file": "hook-pension-income.mp3" },
+  "financial-income": { "title": "금융소득 종합과세", "text": "이자·배당 합쳐서 2천만 원 넘으면 종합과세예요.", "file": "hook-financial-income.mp3" }
+}
