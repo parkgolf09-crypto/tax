@@ -205,6 +205,9 @@ const CalculatorModal: React.FC<CalculatorModalProps> = ({ isOpen, onClose, calc
         </header>
         <main className="p-[26px] overflow-y-auto">
           {renderCalculatorForm()}
+          <p className="mt-6 text-xs text-gray-400 leading-relaxed">
+            * 계산 결과는 입력값을 기준으로 한 추정치입니다. 실제 세액·수당은 공제 항목, 근무 형태, 최신 세법에 따라 달라질 수 있으니 신고·지급 전 세무사 또는 관할 기관에서 확인하세요.
+          </p>
         </main>
       </div>
        <style>{`

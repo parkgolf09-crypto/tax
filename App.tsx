@@ -181,13 +181,58 @@ function App() {
         <h4 className="text-md font-semibold mt-4 text-gray-800">2. 쿠키(Cookie)</h4>
         <p>본 서비스는 원활한 서비스 제공과 통계 분석을 위해 쿠키를 사용할 수 있습니다. 쿠키는 사용자의 컴퓨터 브라우저에 저장되는 작은 데이터 파일로, 개인을 식별하는 정보를 포함하지 않습니다. 사용자는 브라우저 설정을 변경하여 쿠키 저장을 거부할 수 있으나, 이 경우 일부 서비스 이용에 제약이 있을 수 있습니다.</p>
 
-        <h4 className="text-md font-semibold mt-4 text-gray-800">3. 외부 링크</h4>
+        <h4 className="text-md font-semibold mt-4 text-gray-800">3. 로컬 저장 데이터</h4>
+        <p>서비스 이용 편의를 위해 최근 사용한 계산기 목록과 TTS 음성 설정이 사용자의 기기 localStorage에만 저장됩니다. 이 데이터는 기기 밖으로 전송되지 않으며, 사용자가 브라우저 설정에서 언제든 삭제할 수 있습니다.</p>
+
+        <h4 className="text-md font-semibold mt-4 text-gray-800">4. 외부 링크</h4>
         <p>본 서비스는 외부 사이트(예: 블로그)로 연결되는 링크를 포함할 수 있습니다. 링크된 외부 사이트는 본 서비스의 개인정보 처리방침이 적용되지 않으므로, 해당 사이트의 정책을 확인하시기 바랍니다.</p>
 
-        <h4 className="text-md font-semibold mt-4 text-gray-800">4. 정책 변경</h4>
-        <p>본 개인정보 처리방침은 법령 및 정부 지침 변경에 따라 내용이 추가, 삭제, 수정될 수 있습니다.</p>
+        <h4 className="text-md font-semibold mt-4 text-gray-800">5. 정책 변경</h4>
+        <p>본 개인정보 처리방침은 법령 및 정부 지침 변경에 따라 내용이 추가, 삭제, 수정될 수 있습니다. 변경 시 서비스 내 공지 또는 본 페이지를 통해 안내드립니다.</p>
+
+        <h4 className="text-md font-semibold mt-4 text-gray-800">6. 문의</h4>
+        <p>개인정보 처리에 관한 문의는 <a href="mailto:mobfas.kotra@gmail.com" className="text-blue-600 underline">mobfas.kotra@gmail.com</a>으로 연락 주시기 바랍니다.</p>
 
         <p className="mt-6 text-xs"><strong>최종 수정일:</strong> 2025년 9월 1일</p>
+    </div>
+);
+
+  const termsContent = (
+    <div className="space-y-4 text-sm text-gray-700 leading-relaxed">
+        <h3 className="text-lg font-bold text-gray-800">이용약관</h3>
+        <p>본 약관은 <strong>소득세 계산기 허브</strong>(이하 '서비스')의 이용 조건 및 책임에 관한 사항을 규정합니다. 서비스를 이용하시면 본 약관에 동의한 것으로 간주됩니다.</p>
+
+        <h4 className="text-md font-semibold mt-4 text-gray-800">제1조 (서비스 내용)</h4>
+        <p>서비스는 소득세, 급여, 퇴직금, 각종 수당 등 세금·노무 관련 계산을 제공하는 무료 도구 모음입니다. 회원가입 없이 누구나 이용할 수 있습니다.</p>
+
+        <h4 className="text-md font-semibold mt-4 text-gray-800">제2조 (면책 조항)</h4>
+        <ul className="list-disc pl-5 space-y-1">
+            <li>계산 결과는 사용자가 입력한 값을 기준으로 한 <strong>추정치</strong>이며, 법적 효력을 갖지 않습니다.</li>
+            <li>실제 세액·수당은 공제 항목, 근무 형태, 최신 세법 및 지침에 따라 달라질 수 있습니다.</li>
+            <li>세금 신고, 급여 지급, 법적 분쟁 등의 목적에는 반드시 세무사 등 전문가와 상담하시기 바랍니다.</li>
+            <li>서비스는 "있는 그대로" 제공되며, 정확성·완전성·특정 목적 적합성에 대해 보증하지 않습니다.</li>
+        </ul>
+
+        <h4 className="text-md font-semibold mt-4 text-gray-800">제3조 (서비스 변경 및 중단)</h4>
+        <p>서비스는 사전 통지 없이 내용 변경, 기능 추가·삭제, 일시 또는 영구 중단될 수 있습니다. 다만 중요한 변경 사항은 가능한 범위에서 서비스 내 공지합니다.</p>
+
+        <h4 className="text-md font-semibold mt-4 text-gray-800">제4조 (지식재산권)</h4>
+        <p>서비스의 화면 구성, 디자인, 계산 로직 및 콘텐츠에 대한 권리는 서비스 운영자에게 있습니다. 사용자는 개인적·비상업적 목적으로만 이용할 수 있습니다.</p>
+
+        <h4 className="text-md font-semibold mt-4 text-gray-800">제5조 (금지 행위)</h4>
+        <ul className="list-disc pl-5 space-y-1">
+            <li>서비스의 계산 결과를 이용한 사기·기망 행위</li>
+            <li>서비스 운영을 방해하는 행위 (자동화된 대량 요청, 서버 과부하 유발 등)</li>
+            <li>법령 또는 공서양속에 위반되는 이용</li>
+        </ul>
+
+        <h4 className="text-md font-semibold mt-4 text-gray-800">제6조 (약관의 변경)</h4>
+        <p>본 약관은 관련 법령 변경 또는 서비스 정책 변경에 따라 수정될 수 있으며, 변경 시 서비스 내 공지 또는 본 페이지를 통해 안내드립니다.</p>
+
+        <h4 className="text-md font-semibold mt-4 text-gray-800">제7조 (문의)</h4>
+        <p>약관 및 서비스에 관한 문의는 <a href="mailto:mobfas.kotra@gmail.com" className="text-blue-600 underline">mobfas.kotra@gmail.com</a>으로 연락 주시기 바랍니다.</p>
+
+        <p className="mt-6 text-xs"><strong>시행일:</strong> 2025년 9월 1일</p>
     </div>
 );
 
@@ -223,7 +268,7 @@ function App() {
                     소득세 계산기 허브
                 </h1>
                 <p className="mt-3 text-[15px] text-gray-500">
-                    31가지 세금·급여 계산을 한 곳에서, 가입 없이 바로 계산해보세요.
+                    32가지 세금·급여 계산을 한 곳에서, 가입 없이 바로 계산해보세요.
                 </p>
                 <div className="mt-3 flex justify-center">
                     <HookAudioButton hookId="app-title" />
@@ -265,6 +310,9 @@ function App() {
                     </button>
                     <button onClick={() => handleOpenInfoModal('Privacy Policy', privacyPolicyContent)} className="text-xs text-gray-500 hover:text-gray-800 transition-colors">
                         개인정보처리방침
+                    </button>
+                    <button onClick={() => handleOpenInfoModal('이용약관', termsContent)} className="text-xs text-gray-500 hover:text-gray-800 transition-colors">
+                        이용약관
                     </button>
                 </div>
                 <p className="text-xs text-gray-400">© {new Date().getFullYear()} 소득세 계산기 허브</p>

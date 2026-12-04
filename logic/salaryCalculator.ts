@@ -11,21 +11,43 @@ export interface SalaryCalculationResult {
   monthlySalary: number;
 }
 
-// 2024년 기준 근로소득공제 (2025년에도 동일 적용)
+// 2024년 기준 근로소득공제 (2025년에도 동일 적용, 공제한도 2,000만원)
 export function getEarnedIncomeDeduction(annualSalary: number): number {
+  let deduction: number;
   if (annualSalary <= 5000000) {
-    return annualSalary * 0.7;
+    deduction = annualSalary * 0.7;
+  } else if (annualSalary <= 15000000) {
+    deduction = 3500000 + (annualSalary - 5000000) * 0.4;
+  } else if (annualSalary <= 45000000) {
+    deduction = 7500000 + (annualSalary - 15000000) * 0.15;
+  } else if (annualSalary <= 100000000) {
+    deduction = 12000000 + (annualSalary - 45000000) * 0.05;
+  } else {
+    deduction = 14750000 + (annualSalary - 100000000) * 0.02;
   }
-  if (annualSalary <= 15000000) {
-    return 3500000 + (annualSalary - 5000000) * 0.4;
+  return Math.min(deduction, 20000000);
+}
+
+// 근로소득세액공제 (소득세법 §59) — 총급여 구간별 한도 적용
+export function getEarnedIncomeTaxCredit(annualTax: number, annualSalary: number): number {
+  if (annualTax <= 0 || annualSalary <= 0) return 0;
+
+  const base = annualTax <= 1300000
+    ? annualTax * 0.55
+    : 715000 + (annualTax - 1300000) * 0.3;
+
+  let cap: number;
+  if (annualSalary <= 33000000) {
+    cap = 740000;
+  } else if (annualSalary <= 70000000) {
+    cap = Math.max(740000 - (annualSalary - 33000000) * 0.008, 660000);
+  } else if (annualSalary <= 120000000) {
+    cap = Math.max(660000 - (annualSalary - 70000000) * 0.5, 500000);
+  } else {
+    cap = Math.max(500000 - (annualSalary - 120000000) * 0.5, 200000);
   }
-  if (annualSalary <= 45000000) {
-    return 7500000 + (annualSalary - 15000000) * 0.15;
-  }
-  if (annualSalary <= 100000000) {
-    return 12000000 + (annualSalary - 45000000) * 0.05;
-  }
-  return 14750000 + (annualSalary - 100000000) * 0.02;
+
+  return Math.min(base, cap, annualTax);
 }
 
 // 2024년 기준 소득세 (과세표준 기준) (2025년에도 동일 적용)
@@ -74,7 +96,8 @@ export function calculateSalaryDetails(
 
   const annualTaxBase = Math.max(0, annualSalary - earnedIncomeDeduction - personalDeduction - insuranceDeductions);
   
-  const annualTax = getAnnualTax(annualTaxBase);
+  const grossAnnualTax = getAnnualTax(annualTaxBase);
+  const annualTax = Math.max(0, grossAnnualTax - getEarnedIncomeTaxCredit(grossAnnualTax, annualSalary));
 
   const incomeTax = Math.floor(Math.max(0, annualTax) / 12 / 10) * 10;
   const localIncomeTax = Math.floor((incomeTax * 0.1) / 10) * 10;

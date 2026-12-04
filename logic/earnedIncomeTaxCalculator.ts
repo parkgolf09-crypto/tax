@@ -1,5 +1,5 @@
 
-import { getEarnedIncomeDeduction, getAnnualTax } from './salaryCalculator';
+import { getEarnedIncomeDeduction, getAnnualTax, getEarnedIncomeTaxCredit } from './salaryCalculator';
 
 export interface EarnedIncomeTaxResult {
   annualTax: number;
@@ -25,10 +25,11 @@ export function calculateEarnedIncomeTax(annualSalary: number, numDependents: nu
     const personalDeduction = numDependents * 1500000;
     
     const taxBase = Math.max(0, annualSalary - earnedIncomeDeduction - personalDeduction - insuranceDeductions);
-    const annualTax = getAnnualTax(taxBase);
+    const grossTax = getAnnualTax(taxBase);
+    const annualTax = Math.max(0, grossTax - getEarnedIncomeTaxCredit(grossTax, annualSalary));
 
     return {
-        annualTax: Math.max(0, annualTax),
+        annualTax,
         taxBase,
     };
 }

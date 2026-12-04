@@ -1,13 +1,93 @@
 {
-  "app-title": { "title": "소득세 계산기 허브", "text": "연말정산 환급금, 솔직히 얼마인지 모르시죠?", "file": "hook-app-title.mp3", "duration": 3.77 },
-  "earned-income": { "title": "근로소득세", "text": "월급에서 떼이는 세금, 연말에 돌려받을 수 있어요.", "file": "hook-earned-income.mp3" },
-  "insurance": { "title": "4대보험", "text": "내 월급에서 빠지는 4대보험, 정확히 얼마인지 아세요?", "file": "hook-insurance.mp3" },
-  "corporate": { "title": "법인세", "text": "법인 운영 중인데 법인세 계산, 감이 안 오시죠?", "file": "hook-corporate.mp3" },
-  "comprehensive-income": { "title": "종합소득세", "text": "프리랜서라면 5월 종합소득세 신고, 놓치기 쉬워요.", "file": "hook-comprehensive-income.mp3" },
-  "comprehensive-income-surtax": { "title": "종합소득세 가산세", "text": "신고 기한 놓쳐서 가산세 물기 전에 확인해 보세요.", "file": "hook-comprehensive-income-surtax.mp3" },
-  "stock-transfer": { "title": "주식 양도소득세", "text": "해외주식 팔아서 번 돈, 세금은 따로 계산해야 해요.", "file": "hook-stock-transfer.mp3" },
-  "capital-gains": { "title": "양도소득세", "text": "부동산 팔 때 양도소득세, 미리 계산해 두면 좋아요.", "file": "hook-capital-gains.mp3" },
-  "severance-income-tax": { "title": "퇴직소득세", "text": "퇴직금에서 세금 얼마나 빠지는지, 미리 알아두세요.", "file": "hook-severance-income-tax.mp3" },
-  "pension-income": { "title": "연금소득세", "text": "연금 수령할 때 세금, 예상보다 복잡해요.", "file": "hook-pension-income.mp3" },
-  "financial-income": { "title": "금융소득 종합과세", "text": "이자·배당 합쳐서 2천만 원 넘으면 종합과세예요.", "file": "hook-financial-income.mp3" }
+  "app-title": {
+    "title": "소득세 계산기 허브",
+    "text": "연말정산 환급금, 솔직히 얼마인지 모르시죠?",
+    "file": "hook-app-title.mp3",
+    "duration": 3.77
+  },
+  "earned-income": {
+    "title": "근로소득세",
+    "text": "월급에서 떼이는 세금, 연말에 돌려받을 수 있어요.",
+    "file": "hook-earned-income.mp3"
+  },
+  "insurance": {
+    "title": "4대보험",
+    "text": "내 월급에서 빠지는 4대보험, 정확히 얼마인지 아세요?",
+    "file": "hook-insurance.mp3"
+  },
+  "corporate": {
+    "title": "법인세",
+    "text": "법인 운영 중인데 법인세 계산, 감이 안 오시죠?",
+    "file": "hook-corporate.mp3"
+  },
+  "comprehensive-income": {
+    "title": "종합소득세",
+    "text": "프리랜서라면 5월 종합소득세 신고, 놓치기 쉬워요.",
+    "file": "hook-comprehensive-income.mp3"
+  },
+  "comprehensive-income-surtax": {
+    "title": "종합소득세 가산세",
+    "text": "신고 기한 놓쳐서 가산세 물기 전에 확인해 보세요.",
+    "file": "hook-comprehensive-income-surtax.mp3"
+  },
+  "stock-transfer": {
+    "title": "주식 양도소득세",
+    "text": "해외주식 팔아서 번 돈, 세금은 따로 계산해야 해요.",
+    "file": "hook-stock-transfer.mp3"
+  },
+  "capital-gains": {
+    "title": "양도소득세",
+    "text": "부동산 팔 때 양도소득세, 미리 계산해 두면 좋아요.",
+    "file": "hook-capital-gains.mp3"
+  },
+  "severance-income-tax": {
+    "title": "퇴직소득세",
+    "text": "퇴직금에서 세금 얼마나 빠지는지, 미리 알아두세요.",
+    "file": "hook-severance-income-tax.mp3"
+  },
+  "pension-income": {
+    "title": "연금소득세",
+    "text": "연금 수령할 때 세금, 예상보다 복잡해요.",
+    "file": "hook-pension-income.mp3"
+  },
+  "financial-income": {
+    "title": "금융소득 종합과세",
+    "text": "이자·배당 합쳐서 2천만 원 넘으면 종합과세예요.",
+    "file": "hook-financial-income.mp3"
+  },
+  "interest-income": {
+    "title": "이자소득세",
+    "text": "예금 이자에 붙는 15.4%, 실제 수령액은 다릅니다.",
+    "file": "hook-interest-income.mp3"
+  },
+  "industry-code": {
+    "title": "업종코드 조회",
+    "text": "사업자등록할 때 업종코드, 뭘로 해야 할지 막막하죠?",
+    "file": "hook-industry-code.mp3"
+  },
+  "monthly-wage": {
+    "title": "월급 계산기",
+    "text": "이번 달 월급 실수령액, 정확히 얼마인지 확인해 보세요.",
+    "file": "hook-monthly-wage.mp3"
+  },
+  "other-income": {
+    "title": "기타소득세",
+    "text": "강연료·원고료 같은 기타소득, 세금 처리가 달라요.",
+    "file": "hook-other-income.mp3"
+  },
+  "salary-calculation": {
+    "title": "연봉 계산기",
+    "text": "연봉 5천 적었는데 실수령은 얼마? 바로 계산해 봐요.",
+    "file": "hook-salary-calculation.mp3"
+  },
+  "salary-converter": {
+    "title": "연봉/시급 변환",
+    "text": "연봉과 시급, 서로 어떻게 환산되는지 궁금하죠?",
+    "file": "hook-salary-converter.mp3"
+  },
+  "dismissal-notice-allowance": {
+    "title": "해고예고수당 계산기",
+    "text": "해고 예고 없이 잘리면 해고예고수당이 있어요.",
+    "file": "hook-dismissal-notice-allowance.mp3"
+  }
 }
