@@ -10,6 +10,7 @@ import type { MenuCategory } from './types';
 import InfoModal from './components/InfoModal';
 import HookAudioButton from './components/HookAudioButton';
 import { BlurFade } from './components/magicui/blur-fade';
+import { isInTossApp } from './utils/toss';
 import { NumberTicker } from './components/magicui/number-ticker';
 import { GridPattern } from './components/magicui/grid-pattern';
 import './index.css'; // Add this line to import the main CSS
@@ -235,7 +236,7 @@ function App() {
         <h4 className="text-md font-semibold mt-4 text-gray-800">6. 문의</h4>
         <p>개인정보 처리에 관한 문의는 <a href="mailto:mobfas.kotra@gmail.com" className="text-blue-600 underline">mobfas.kotra@gmail.com</a>으로 연락 주시기 바랍니다.</p>
 
-        <p className="mt-6 text-xs"><strong>최종 수정일:</strong> 2025년 9월 1일</p>
+        <p className="mt-6 text-xs"><strong>최종 수정일:</strong> 2027년 1월 1일</p>
     </div>
 );
 
@@ -274,7 +275,7 @@ function App() {
         <h4 className="text-md font-semibold mt-4 text-gray-800">제7조 (문의)</h4>
         <p>약관 및 서비스에 관한 문의는 <a href="mailto:mobfas.kotra@gmail.com" className="text-blue-600 underline">mobfas.kotra@gmail.com</a>으로 연락 주시기 바랍니다.</p>
 
-        <p className="mt-6 text-xs"><strong>시행일:</strong> 2025년 9월 1일</p>
+        <p className="mt-6 text-xs"><strong>시행일:</strong> 2027년 1월 1일</p>
     </div>
 );
 
@@ -395,21 +396,34 @@ function App() {
             
             <BlurFade inView delay={0.1}>
             <footer className="w-full text-center mt-auto pt-12 pb-6">
-                <div className="flex justify-center gap-5 mb-3">
-                    <button onClick={() => handleOpenInfoModal('About Us', aboutUsContent)} className="text-xs text-gray-500 hover:text-gray-800 transition-colors">
-                        소개
-                    </button>
-                    <button onClick={() => handleOpenInfoModal('Contact Us', contactUsContent)} className="text-xs text-gray-500 hover:text-gray-800 transition-colors">
-                        문의
-                    </button>
-                    <button onClick={() => handleOpenInfoModal('Privacy Policy', privacyPolicyContent)} className="text-xs text-gray-500 hover:text-gray-800 transition-colors">
-                        개인정보처리방침
-                    </button>
-                    <button onClick={() => handleOpenInfoModal('이용약관', termsContent)} className="text-xs text-gray-500 hover:text-gray-800 transition-colors">
-                        이용약관
-                    </button>
+                <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 mb-3">
+                    {isInTossApp() ? (
+                        <>
+                            <button onClick={() => handleOpenInfoModal('About Us', aboutUsContent)} className="text-xs text-gray-500 hover:text-gray-800 transition-colors">
+                                소개
+                            </button>
+                            <button onClick={() => handleOpenInfoModal('Contact Us', contactUsContent)} className="text-xs text-gray-500 hover:text-gray-800 transition-colors">
+                                문의
+                            </button>
+                            <button onClick={() => handleOpenInfoModal('Privacy Policy', privacyPolicyContent)} className="text-xs text-gray-500 hover:text-gray-800 transition-colors">
+                                개인정보처리방침
+                            </button>
+                            <button onClick={() => handleOpenInfoModal('이용약관', termsContent)} className="text-xs text-gray-500 hover:text-gray-800 transition-colors">
+                                이용약관
+                            </button>
+                        </>
+                    ) : (
+                        <>
+                            <a href="/about.html" className="text-xs text-gray-500 hover:text-gray-800 transition-colors">소개</a>
+                            <a href="/contact.html" className="text-xs text-gray-500 hover:text-gray-800 transition-colors">고객센터</a>
+                            <a href="/guide.html" className="text-xs text-gray-500 hover:text-gray-800 transition-colors">이용 가이드</a>
+                            <a href="/privacy.html" className="text-xs text-gray-500 hover:text-gray-800 transition-colors">개인정보처리방침</a>
+                            <a href="/terms.html" className="text-xs text-gray-500 hover:text-gray-800 transition-colors">이용약관</a>
+                            <a href="/refunds.html" className="text-xs text-gray-500 hover:text-gray-800 transition-colors">환불·취소</a>
+                        </>
+                    )}
                 </div>
-                <p className="text-xs text-gray-400">© {new Date().getFullYear()} 소득세 계산기 허브</p>
+                <p className="text-xs text-gray-400">© {new Date().getFullYear()} 소득세 계산기 허브 · 문의: mobfas.kotra@gmail.com</p>
             </footer>
             </BlurFade>
         </div>
