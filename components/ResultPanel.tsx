@@ -6,8 +6,8 @@ interface ResultPanelProps {
 
 const ResultPanel: React.FC<ResultPanelProps> = ({ children }) => {
   return (
-    <div 
-      className="bg-gray-50 p-4 rounded-lg space-y-4 animate-fade-in-up"
+    <div
+      className="bg-gray-50 p-5 rounded-2xl space-y-4 animate-fade-in-up border border-gray-100"
       role="status"
       aria-live="polite"
     >

@@ -97,6 +97,22 @@ const CalculatorModal: React.FC<CalculatorModalProps> = ({ isOpen, onClose, calc
     }
   }, [isOpen]);
 
+  // 계산 결과(ResultPanel, role="status")가 나타나면 자동으로 화면에 보이게 스크롤
+  useEffect(() => {
+    const root = modalRef.current;
+    if (!isOpen || !root) return;
+    let lastPanel: Element | null = null;
+    const observer = new MutationObserver(() => {
+      const panel = root.querySelector('[role="status"]');
+      if (panel && panel !== lastPanel) {
+        lastPanel = panel;
+        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    });
+    observer.observe(root, { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, [isOpen, calculator?.id]);
+
 
   if (!isOpen || !calculator) return null;
 
@@ -210,7 +226,7 @@ const CalculatorModal: React.FC<CalculatorModalProps> = ({ isOpen, onClose, calc
           </button>
           </div>
         </header>
-        <main className="p-[26px] overflow-y-auto">
+        <main className="calc-modal p-[26px] overflow-y-auto">
           {renderCalculatorForm()}
           <p className="mt-6 text-xs text-gray-400 leading-relaxed">
             * 계산 결과는 입력값을 기준으로 한 추정치입니다. 실제 세액·수당은 공제 항목, 근무 형태, 최신 세법에 따라 달라질 수 있으니 신고·지급 전 세무사 또는 관할 기관에서 확인하세요.
