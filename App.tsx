@@ -351,7 +351,7 @@ function App() {
                                 검색 결과 {searchResults.length}개
                             </h2>
                             {searchResults.length > 0 ? (
-                                <div className="flex flex-col gap-2">
+                                <div className="flex flex-col gap-5">
                                     {searchResults.map((item) => (
                                         <MenuItem key={item.id} item={item} onItemClick={handleMenuItemClick} />
                                     ))}
@@ -372,7 +372,7 @@ function App() {
                                     <h2 className="toss-section-title text-gray-800 mb-4 pb-2 border-b-2 border-gray-200">
                                         최근 사용
                                     </h2>
-                                    <div className="flex flex-col gap-2">
+                                    <div className="flex flex-col gap-5">
                                         {recentIds.map((id) => {
                                             const item = allItems.find((i) => i.id === id);
                                             if (!item) return null;

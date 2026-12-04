@@ -6,7 +6,7 @@ interface MenuGridProps {
 
 const MenuGrid: React.FC<MenuGridProps> = ({ children }) => {
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-5">
       {children}
     </div>
   );

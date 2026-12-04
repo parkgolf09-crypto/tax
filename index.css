@@ -97,7 +97,7 @@ body {
 /* ── 상품 제목 (앱 타이틀·계산기 이름) ── */
 .toss-title {
   font-size: 28px;
-  letter-spacing: 0.5px;
+  letter-spacing: 3px;
   font-weight: 800;
   line-height: 1.35;
 }
@@ -105,7 +105,7 @@ body {
 /* ── 장 제목 (카테고리·모달 제목) ── */
 .toss-section-title {
   font-size: 21px;
-  letter-spacing: 0.3px;
+  letter-spacing: 2px;
   font-weight: 700;
   line-height: 1.45;
 }
