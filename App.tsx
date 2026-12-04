@@ -6,6 +6,7 @@ import { MagnifyingGlass, X } from '@phosphor-icons/react';
 import { motion } from 'motion/react';
 import MenuDisplay from './components/MenuDisplay';
 import MenuItem from './components/MenuItem';
+import BlogModal from './components/BlogModal';
 import type { MenuCategory } from './types';
 import InfoModal from './components/InfoModal';
 import HookAudioButton from './components/HookAudioButton';
@@ -149,6 +150,7 @@ function App() {
   }>({ isOpen: false, title: '', content: null });
 
   const [searchQuery, setSearchQuery] = useState('');
+  const [blogOpen, setBlogOpen] = useState(false);
   const allItems = menuCategories.flatMap((c) => c.items);
   const normalizedQuery = searchQuery.trim().toLowerCase();
   const searchResults = normalizedQuery
@@ -411,19 +413,23 @@ function App() {
                             <button onClick={() => handleOpenInfoModal('이용약관', termsContent)} className="text-xs text-gray-500 hover:text-gray-800 transition-colors">
                                 이용약관
                             </button>
+                            <button onClick={() => setBlogOpen(true)} className="text-xs text-gray-500 hover:text-gray-800 transition-colors">
+                                블로그
+                            </button>
                         </>
                     ) : (
                         <>
                             <a href="/about.html" className="text-xs text-gray-500 hover:text-gray-800 transition-colors">소개</a>
                             <a href="/contact.html" className="text-xs text-gray-500 hover:text-gray-800 transition-colors">고객센터</a>
                             <a href="/guide.html" className="text-xs text-gray-500 hover:text-gray-800 transition-colors">이용 가이드</a>
+                            <a href="/blog/index.html" className="text-xs text-gray-500 hover:text-gray-800 transition-colors">블로그</a>
                             <a href="/privacy.html" className="text-xs text-gray-500 hover:text-gray-800 transition-colors">개인정보처리방침</a>
                             <a href="/terms.html" className="text-xs text-gray-500 hover:text-gray-800 transition-colors">이용약관</a>
                             <a href="/refunds.html" className="text-xs text-gray-500 hover:text-gray-800 transition-colors">환불·취소</a>
                         </>
                     )}
                 </div>
-                <p className="text-xs text-gray-400">© {new Date().getFullYear()} 소득세 계산기 허브 · 문의: mobfas.kotra@gmail.com</p>
+                <p className="text-xs text-gray-400">© 2027 소득세 계산기 허브 · 문의: mobfas.kotra@gmail.com</p>
             </footer>
             </BlurFade>
         </div>
@@ -442,6 +448,7 @@ function App() {
       >
         {infoModal.content}
       </InfoModal>
+      <BlogModal isOpen={blogOpen} onClose={() => setBlogOpen(false)} />
     </>
   );
 }
