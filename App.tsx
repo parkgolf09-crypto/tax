@@ -14,13 +14,11 @@ import {
 import EmbedInstructions from './components/EmbedInstructions';
 import MenuDisplay from './components/MenuDisplay';
 import type { MenuCategory } from './types';
-import AdsensePlaceholder from './components/AdsensePlaceholder';
 import InfoModal from './components/InfoModal';
 import BlogModal from './components/BlogModal';
 import ScheduledPostUploader from './components/ScheduledPostUploader';
-import Snowfall from './components/Snowfall';
-import SantaSleigh from './components/SantaSleigh';
 import './index.css'; // Add this line to import the main CSS
+import { isInTossApp } from './utils/toss';
 
 // TypeScript declaration for the Kakao SDK
 declare global {
@@ -32,7 +30,7 @@ declare global {
 // ===================================================================================
 // AdSense Ad Slot IDs
 // ===================================================================================
-const AD_SLOT_SIDEBAR = '6695242533'; // [디스플레이,반응형]최상단고정
+const AD_SLOT_SIDEBAR = '6695242533'; // [디스플레이,반응형]최상단고정 — 토스 앱에서는 사이드바 광고를 노출하지 않는다
 const AD_SLOT_CONTENT = '2607785722'; // [디스플레이,수평반응형]중간광고
 
 const taxCalculators: MenuItemData[] = [
@@ -105,6 +103,7 @@ function App() {
     title: string;
     content: ReactNode;
   }>({ isOpen: false, title: '', content: null });
+  const inTossApp = isInTossApp();
   
   const handleMenuItemClick = (item: MenuItemData) => {
     if (item.disabled) return;
@@ -186,8 +185,6 @@ function App() {
 
   return (
     <>
-      <Snowfall />
-      <SantaSleigh />
       <style>{`
         @keyframes shimmer {
           0% { background-position: -200% center; }
@@ -209,62 +206,18 @@ function App() {
           pointer-events: none;
           z-index: 20;
         }
-
-        /* Snowfall Animation */
-        .snowfall-container {
-          position: fixed;
-          top: 0;
-          left: 0;
-          width: 100%;
-          height: 100%;
-          pointer-events: none;
-          z-index: 9998; /* High z-index, but below modals */
-          overflow: hidden;
-        }
-        .snowflake {
-          position: absolute;
-          top: -20px;
-          color: white;
-          user-select: none;
-          animation-name: fall;
-          animation-timing-function: linear;
-          animation-iteration-count: infinite;
-          text-shadow: 0 0 5px #00000033;
-        }
-        @keyframes fall {
-          to {
-            transform: translateY(105vh);
-          }
-        }
-        
-        /* Santa Sleigh Animation */
-        .santa-sleigh-container {
-          position: fixed;
-          top: 50px;
-          left: -200px; /* Start off-screen */
-          z-index: 9999;
-          pointer-events: none;
-          animation: fly-across 25s linear infinite;
-          animation-delay: 3s;
-        }
-        @keyframes fly-across {
-          0% {
-            transform: translateX(0) translateY(0);
-          }
-          100% {
-            transform: translateX(calc(100vw + 200px)) translateY(-40px);
-          }
-        }
       `}</style>
       <div className="bg-green-50 min-h-screen text-[#2a3b4d]">
-        <div className="max-w-7xl mx-auto p-4 sm:p-6 md:p-8">
+        <div className="max-w-3xl mx-auto p-4 sm:p-6">
             <nav className="flex justify-end items-center gap-4 mb-4 border-b pb-2">
+                {!inTossApp && (
                 <button 
                     onClick={() => setIsBlogOpen(true)}
                     className="text-sm font-semibold text-white bg-red-600 px-3 py-1.5 rounded-md hover:bg-red-700 transition-all shadow-sm"
                 >
                     블로그
                 </button>
+                )}
                 <button onClick={() => handleOpenInfoModal('About Us', aboutUsContent)} className="text-sm font-medium text-gray-600 hover:text-red-600 transition-colors">
                     About Us
                 </button>
@@ -275,24 +228,20 @@ function App() {
                     Privacy Policy
                 </button>
             </nav>
-            <header className="text-center pt-4 pb-8 sm:pt-6 sm:pb-12">
-                <div className="flex justify-center items-center gap-4">
-                    <span className="text-3xl sm:text-4xl md:text-5xl" role="img" aria-label="Christmas Tree">🎄</span>
-                    <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 drop-shadow-md bg-[length:200%_auto] animate-[shimmer_3s_linear_infinite]">
-                        소득세 계산기 허브
-                    </h1>
-                    <span className="text-3xl sm:text-4xl md:text-5xl" role="img" aria-label="Christmas Tree">🎄</span>
-                </div>
-                <p className="mt-3 text-base sm:text-lg text-gray-500">
-                    다양한 소득세 및 급여 관련 계산을 한 곳에서 쉽고 편리하게 계산해보세요.
+            <header className="text-center pt-4 pb-8 sm:pt-6 sm:pb-10">
+                <h1 className="toss-title text-[#2a3b4d]">
+                    소득세 계산기 허브
+                </h1>
+                <p className="mt-3 text-[15px] text-gray-500">
+                    31가지 세금·급여 계산을 한 곳에서, 가입 없이 바로 계산해보세요.
                 </p>
             </header>
             
             {isAdminMode && <ScheduledPostUploader />}
             {isAdminMode && <EmbedInstructions isAdminMode={isAdminMode} />}
             
-            <div className="flex flex-col lg:flex-row gap-8 pt-8">
-                <main className="w-full lg:w-2/3">
+            <div className="flex flex-col gap-8 pt-6">
+                <main className="w-full">
                     <MenuDisplay 
                         categories={menuCategories} 
                         onItemClick={handleMenuItemClick}
@@ -300,14 +249,6 @@ function App() {
                         isAdminMode={isAdminMode}
                     />
                 </main>
-                <aside className="w-full lg:w-1/3">
-                    <div className="sticky top-6">
-                        <AdsensePlaceholder 
-                            isAdminMode={isAdminMode} 
-                            adSlot={AD_SLOT_SIDEBAR}
-                        />
-                    </div>
-                </aside>
             </div>
             
             <footer className="w-full text-center mt-auto pt-16 pb-4">

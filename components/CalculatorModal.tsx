@@ -172,7 +172,7 @@ const CalculatorModal: React.FC<CalculatorModalProps> = ({ isOpen, onClose, calc
 
   return (
     <div 
-      className="fixed inset-0 bg-black bg-opacity-60 z-50 flex justify-center items-start pt-8 sm:pt-16 px-4"
+      className="fixed inset-0 bg-black bg-opacity-60 z-50 flex justify-center items-end sm:items-start sm:pt-16 px-0 sm:px-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -180,15 +180,15 @@ const CalculatorModal: React.FC<CalculatorModalProps> = ({ isOpen, onClose, calc
     >
       <div 
         ref={modalRef}
-        className="bg-white rounded-xl shadow-2xl w-full max-w-lg relative animate-fade-in-up flex flex-col max-h-[calc(100vh-6rem)] sm:max-h-[calc(100vh-10rem)]"
+        className="bg-white shadow-2xl w-full sm:max-w-lg relative animate-fade-in-up flex flex-col h-[100dvh] sm:h-auto sm:max-h-[calc(100vh-10rem)] rounded-none sm:rounded-xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <header className="flex-shrink-0 flex items-center justify-between p-4 border-b border-gray-200 sticky top-0 bg-white z-10 rounded-t-xl">
+        <header className="flex-shrink-0 flex items-center justify-between px-4 sm:px-5 py-4 border-b border-gray-200 sticky top-0 bg-white z-10 rounded-t-xl">
           <div className="flex items-center gap-3">
             <div className={`w-8 h-8 rounded-full flex items-center justify-center text-white ${calculator.color}`}>
                 <div className="w-5 h-5">{calculator.icon}</div>
             </div>
-            <h2 id="calculator-title" className="text-lg font-bold text-[#2a3b4d]">{calculator.label}</h2>
+            <h2 id="calculator-title" className="toss-section-title text-[#2a3b4d]">{calculator.label}</h2>
           </div>
           <button 
             onClick={onClose} 
@@ -199,7 +199,7 @@ const CalculatorModal: React.FC<CalculatorModalProps> = ({ isOpen, onClose, calc
             뒤로가기
           </button>
         </header>
-        <main className="p-6 overflow-y-auto">
+        <main className="p-[26px] overflow-y-auto">
           {renderCalculatorForm()}
         </main>
       </div>

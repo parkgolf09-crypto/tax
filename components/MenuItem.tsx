@@ -17,7 +17,7 @@ const MenuItem: React.FC<MenuItemProps> = ({ item, onItemClick }) => {
 
   return (
     <div 
-      className={`group relative bg-gray-50 hover:bg-gray-100 p-3 rounded-lg transition-all duration-300 ease-in-out flex flex-col items-center justify-center aspect-square border border-gray-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2
+      className={`group relative bg-gray-50 hover:bg-gray-100 p-4 rounded-xl transition-all duration-300 ease-in-out flex flex-col items-center justify-center aspect-square border border-gray-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2
         ${isDisabled 
           ? 'cursor-not-allowed opacity-60' 
           : 'cursor-pointer hover:shadow-xl hover:shadow-amber-400/50 hover:-translate-y-1 active:scale-95 active:shadow-2xl active:shadow-amber-400/70'
@@ -46,7 +46,7 @@ const MenuItem: React.FC<MenuItemProps> = ({ item, onItemClick }) => {
           {item.icon}
         </div>
       </div>
-      <span className="font-semibold text-center text-xs sm:text-sm text-gray-700 transition-colors duration-200">
+      <span className="font-semibold text-center text-xs sm:text-sm text-gray-700 transition-colors duration-200 leading-snug">
         {item.label}
       </span>
     </div>

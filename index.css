@@ -2,7 +2,72 @@
 @tailwind components;
 @tailwind utilities;
 
-/* 여기에 사용자 정의 CSS를 추가할 수 있습니다 */
+/* ═══════════════════════════════════════════════════════════════
+   토스 미니앱 모바일 타이포그래피 — 한국 명조 계열
+   상품 제목 28px/자간 3px · 장 제목 21px/자간 2px
+   본문 16px/행간 1.95/자간 0.5px · 카드 여백 26px · 장 간격 22px
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  --toss-ink: #2a3b4d;
+  --toss-sub: #6b7280;
+  --toss-line: #e5e7eb;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
-  font-family: sans-serif;
+  font-family: "Nanum Myeongjo", "Gowun Batang", "Noto Serif KR", "Apple SD Gothic Neo", serif;
+  font-size: 16px;
+  line-height: 1.95;
+  letter-spacing: 0.5px;
+  color: var(--toss-ink);
+  /* 토스 웹뷰 하단 홈 인디케이터 영역 확보 */
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ── 상품 제목 (앱 타이틀·계산기 이름) ── */
+.toss-title {
+  font-size: 28px;
+  letter-spacing: 3px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+/* ── 장 제목 (카테고리·모달 제목) ── */
+.toss-section-title {
+  font-size: 21px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* ── 카드 여백 26px ── */
+.toss-card {
+  padding: 26px;
+}
+
+/* ── 장 간격 22px ── */
+.toss-chapter-gap {
+  gap: 22px;
+}
+
+/* ── 숫자·금액은 명조에서 산세리프로 분리해 가독성 확보 ── */
+.toss-num,
+input[type="number"],
+input[inputmode="numeric"],
+.toss-num * {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 입력 필드·버튼은 터치 친화 최소 높이 ── */
+.toss-touch {
+  min-height: 44px;
+}
+
+/* 토스 웹뷰에서 텍스트 선택·롱프레스 시 기본 콜아웃 정리 */
+.toss-no-callout {
+  -webkit-touch-callout: none;
 }

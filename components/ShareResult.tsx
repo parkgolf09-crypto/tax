@@ -1,6 +1,7 @@
 import React from 'react';
 import type { SocialLinkData } from '../types';
 import { XIcon, ThreadsIcon, InstagramIcon, FacebookIcon, KakaoTalkIcon, BlogIcon, BandIcon, LineIcon } from './Icons';
+import { isInTossApp, tossShareMessage, tossCopyText } from '../utils/toss';
 
 interface ShareResultProps {
   resultText: string;
@@ -18,7 +19,39 @@ const socialLinks: SocialLinkData[] = [
 ];
 
 const ShareResult: React.FC<ShareResultProps> = ({ resultText }) => {
-    
+    const inToss = isInTossApp();
+
+    // 토스 앱 안에서는 외부 SNS 링크 이동이 정책상 제한되므로
+    // 네이티브 공유 시트 + 클립보드 복사만 제공한다.
+    if (inToss) {
+        const shareMessage = `${resultText}\n\n— 소득세 계산기 허브`;
+        return (
+            <div className="border-t border-gray-200 pt-4 mt-4">
+                <p className="text-center text-sm font-semibold text-gray-700 mb-3">계산 결과 보내기</p>
+                <div className="grid grid-cols-2 gap-2">
+                    <button
+                        onClick={async () => {
+                            const ok = await tossShareMessage(shareMessage);
+                            if (!ok) alert('공유하기를 사용할 수 없습니다.');
+                        }}
+                        className="w-full bg-blue-600 text-white text-sm font-bold p-3 rounded-lg hover:bg-blue-700 transition-colors"
+                    >
+                        공유하기
+                    </button>
+                    <button
+                        onClick={async () => {
+                            const ok = await tossCopyText(`${resultText}\n\n소득세 계산기 허브`);
+                            alert(ok ? '결과가 복사되었습니다.' : '복사에 실패했습니다.');
+                        }}
+                        className="w-full bg-gray-600 text-white text-sm font-bold p-3 rounded-lg hover:bg-gray-700 transition-colors"
+                    >
+                        복사하기
+                    </button>
+                </div>
+            </div>
+        );
+    }
+
   const handleShare = async (id: string) => {
     const url = window.location.href;
     const encodedUrl = encodeURIComponent(url);

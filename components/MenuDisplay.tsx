@@ -16,7 +16,7 @@ const AD_INTERVAL = 8; // Show an ad every 8 items
 
 const MenuDisplay: React.FC<MenuDisplayProps> = ({ categories, onItemClick, adSlot, isAdminMode }) => {
   return (
-    <div className="space-y-10">
+    <div className="space-y-8">
       {categories.map((category) => {
         const itemsWithAds: React.ReactNode[] = [];
         category.items.forEach((item, index) => {
@@ -29,7 +29,7 @@ const MenuDisplay: React.FC<MenuDisplayProps> = ({ categories, onItemClick, adSl
 
         return (
           <section key={category.title}>
-            <h2 className="text-2xl font-bold text-gray-800 mb-4 pb-2 border-b-2 border-gray-200">
+            <h2 className="toss-section-title text-gray-800 mb-4 pb-2 border-b-2 border-gray-200">
               {category.title}
             </h2>
             <MenuGrid>
