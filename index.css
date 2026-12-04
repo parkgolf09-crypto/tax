@@ -115,3 +115,47 @@ input[inputmode="numeric"],
 .toss-no-callout {
   -webkit-touch-callout: none;
 }
+
+/* ── 아이콘 래퍼 안 svg 크기 통일 ── */
+.icon-fit svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ── 토스식 다크 텍스트 — 본문 대비 강화 ── */
+body {
+  color: #111827;
+}
+h1, h2, h3, h4, .toss-title, .toss-section-title {
+  color: #0f172a;
+}
+
+/* ── 모든 버튼 터치 높이·굵기 통일 ── */
+.calc-modal button:not([type="submit"]),
+.calc-modal a {
+  min-height: 40px;
+}
+button {
+  font-family: inherit;
+}
+
+/* ── 계산 폼·결과를 중앙 단일 컬럼으로 정렬 ── */
+.calc-modal form,
+.calc-modal [role="status"] {
+  max-width: 460px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ── 계산 결과 핵심 숫자 강조 ── */
+.calc-modal [role="status"] .text-2xl,
+.calc-modal [role="status"] .text-3xl,
+.calc-modal [role="status"] .text-4xl {
+  font-size: 30px;
+  font-weight: 800;
+  color: #0f172a;
+}
+.calc-modal [role="status"] .text-blue-600,
+.calc-modal [role="status"] .text-blue-700 {
+  color: #111827;
+}

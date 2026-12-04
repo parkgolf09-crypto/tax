@@ -28,7 +28,7 @@ const MenuItem: React.FC<MenuItemProps> = ({ item, onItemClick }) => {
       aria-disabled={isDisabled}
     >
       <span className={`relative w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${item.color}`}>
-        <span className="w-6 h-6 text-white">{item.icon}</span>
+        <span className="w-6 h-6 flex items-center justify-center text-slate-800">{item.icon}</span>
         {item.badge && (
           <span className="absolute -top-1.5 -right-1.5 bg-gray-800 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full shadow">
             {item.badge}

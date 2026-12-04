@@ -209,8 +209,8 @@ const CalculatorModal: React.FC<CalculatorModalProps> = ({ isOpen, onClose, calc
       >
         <header className="flex-shrink-0 flex items-center justify-between px-4 sm:px-5 py-4 border-b border-gray-200 sticky top-0 bg-white z-10 rounded-t-xl">
           <div className="flex items-center gap-3">
-            <div className={`w-8 h-8 rounded-full flex items-center justify-center text-white ${calculator.color}`}>
-                <div className="w-5 h-5">{calculator.icon}</div>
+            <div className={`w-9 h-9 rounded-full flex items-center justify-center ${calculator.color} text-slate-800`}>
+                <div className="w-5 h-5 icon-fit">{calculator.icon}</div>
             </div>
             <h2 id="calculator-title" className="toss-section-title text-[#2a3b4d]">{calculator.label}</h2>
           </div>
