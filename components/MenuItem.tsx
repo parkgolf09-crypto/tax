@@ -20,16 +20,24 @@ const MenuItem: React.FC<MenuItemProps> = ({ item, onItemClick }) => {
       type="button"
       onClick={handleClick}
       disabled={isDisabled}
-      className={`group w-full flex items-center gap-3 bg-white px-4 py-3 rounded-md border border-gray-200/80 text-left transition-all duration-150 shadow-[0_1px_2px_rgba(16,24,40,0.04)]
+      className={`group relative w-full flex items-center gap-3 bg-white px-4 py-3 rounded-md border border-gray-200/80 border-b-[3px] border-b-gray-300/60 text-left transition-all duration-150 shadow-[0_1px_2px_rgba(16,24,40,0.04)]
         ${isDisabled
           ? 'cursor-not-allowed opacity-50'
-          : 'cursor-pointer hover:border-gray-300 hover:shadow-sm active:bg-gray-50 active:scale-[0.99]'
+          : 'cursor-pointer hover:border-gray-300 hover:border-b-gray-300 hover:shadow-md active:bg-gray-50 active:translate-y-px'
         }`}
       aria-label={`${item.label} 계산기`}
       aria-disabled={isDisabled}
     >
-      <span className={`relative w-11 h-11 rounded-lg flex items-center justify-center shrink-0 ${item.color}`}>
-        <span className="w-6 h-6 flex items-center justify-center text-slate-800">{item.icon}</span>
+      <span className={`relative w-11 h-11 rounded-md flex items-center justify-center shrink-0 ${item.color}`}>
+        <span className="absolute -top-[5px] left-1/2 flex -translate-x-1/2 gap-[5px]" aria-hidden>
+          <i className="block h-[5px] w-[10px] rounded-t-[2.5px] bg-white/70 shadow-[inset_0_-1px_0_rgba(0,0,0,0.06)]" />
+          <i className="block h-[5px] w-[10px] rounded-t-[2.5px] bg-white/70 shadow-[inset_0_-1px_0_rgba(0,0,0,0.06)]" />
+        </span>
+        {item.order != null ? (
+          <span className="text-[13px] font-bold text-slate-700 leading-none">{String(item.order).padStart(2, '0')}</span>
+        ) : (
+          <span className="w-6 h-6 flex items-center justify-center text-slate-800">{item.icon}</span>
+        )}
         {item.badge && (
           <span className="absolute -top-1.5 -right-1.5 bg-gray-800 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full shadow">
             {item.badge}

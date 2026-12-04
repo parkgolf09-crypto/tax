@@ -3,10 +3,11 @@ import type { ReactNode } from 'react';
 export interface MenuItemData {
   id: string;
   label: string;
-  icon: ReactNode;
+  icon?: ReactNode;
   color: string;
   badge?: string;
   disabled?: boolean;
+  order?: number;
 }
 
 export interface MenuCategory {
