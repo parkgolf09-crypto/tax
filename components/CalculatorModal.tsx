@@ -49,6 +49,13 @@ const CalculatorModal: React.FC<CalculatorModalProps> = ({ isOpen, onClose, calc
   const modalRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = prevOverflow; };
+  }, [isOpen]);
+
+  useEffect(() => {
     if (isOpen && modalRef.current) {
       // Auto-focus on the first focusable element
       const focusableElements = modalRef.current.querySelectorAll<HTMLElement>(

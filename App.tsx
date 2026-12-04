@@ -111,6 +111,13 @@ function App() {
     title: string;
     content: ReactNode;
   }>({ isOpen: false, title: '', content: null });
+
+  const [searchQuery, setSearchQuery] = useState('');
+  const allItems = menuCategories.flatMap((c) => c.items);
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const searchResults = normalizedQuery
+    ? allItems.filter((item) => item.label.toLowerCase().includes(normalizedQuery))
+    : [];
   
   const handleMenuItemClick = (item: MenuItemData) => {
     if (item.disabled) return;
@@ -273,30 +280,74 @@ function App() {
                 <div className="mt-3 flex justify-center">
                     <HookAudioButton hookId="app-title" />
                 </div>
+                <div className="mt-5 relative max-w-sm mx-auto">
+                    <svg className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden>
+                        <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
+                    </svg>
+                    <input
+                        type="search"
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        placeholder="계산기 검색 (예: 연봉, 퇴직, 연차)"
+                        aria-label="계산기 검색"
+                        className="w-full pl-10 pr-9 py-3 bg-white border border-gray-200 rounded-full text-[15px] shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent"
+                    />
+                    {searchQuery && (
+                        <button
+                            type="button"
+                            onClick={() => setSearchQuery('')}
+                            aria-label="검색어 지우기"
+                            className="absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 flex items-center justify-center rounded-full text-gray-400 hover:text-gray-600 hover:bg-gray-100"
+                        >
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden><path d="M6 6l12 12M18 6L6 18" /></svg>
+                        </button>
+                    )}
+                </div>
             </header>
             
             <div className="flex flex-col gap-8 pt-6">
                 <main className="w-full">
-                    {recentIds.length > 0 && (
-                        <section className="mb-8">
+                    {normalizedQuery ? (
+                        <section>
                             <h2 className="toss-section-title text-gray-800 mb-4 pb-2 border-b-2 border-gray-200">
-                                최근 사용
+                                검색 결과 {searchResults.length}개
                             </h2>
-                            <div className="grid grid-cols-3 sm:grid-cols-4 gap-[22px]">
-                                {recentIds.map((id) => {
-                                    const item = menuCategories.flatMap((c) => c.items).find((i) => i.id === id);
-                                    if (!item) return null;
-                                    return <MenuItem key={item.id} item={item} onItemClick={handleMenuItemClick} />;
-                                })}
-                            </div>
+                            {searchResults.length > 0 ? (
+                                <div className="grid grid-cols-3 sm:grid-cols-4 gap-[22px]">
+                                    {searchResults.map((item) => (
+                                        <MenuItem key={item.id} item={item} onItemClick={handleMenuItemClick} />
+                                    ))}
+                                </div>
+                            ) : (
+                                <p className="text-center text-gray-500 py-10 text-[15px]">
+                                    "{searchQuery}"에 맞는 계산기가 없습니다.
+                                </p>
+                            )}
                         </section>
+                    ) : (
+                        <>
+                            {recentIds.length > 0 && (
+                                <section className="mb-8">
+                                    <h2 className="toss-section-title text-gray-800 mb-4 pb-2 border-b-2 border-gray-200">
+                                        최근 사용
+                                    </h2>
+                                    <div className="grid grid-cols-3 sm:grid-cols-4 gap-[22px]">
+                                        {recentIds.map((id) => {
+                                            const item = allItems.find((i) => i.id === id);
+                                            if (!item) return null;
+                                            return <MenuItem key={item.id} item={item} onItemClick={handleMenuItemClick} />;
+                                        })}
+                                    </div>
+                                </section>
+                            )}
+                            <MenuDisplay
+                                categories={menuCategories}
+                                onItemClick={handleMenuItemClick}
+                                adSlot={AD_SLOT_CONTENT}
+                                isAdminMode={isAdminMode}
+                            />
+                        </>
                     )}
-                    <MenuDisplay 
-                        categories={menuCategories} 
-                        onItemClick={handleMenuItemClick}
-                        adSlot={AD_SLOT_CONTENT}
-                        isAdminMode={isAdminMode}
-                    />
                 </main>
             </div>
             
