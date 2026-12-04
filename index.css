@@ -72,6 +72,28 @@ body {
   box-shadow: none;
 }
 
+/* ── MagicUI 스타일 쉬머 스윕 (계산하기 버튼) ── */
+.calc-modal form button[type="submit"] {
+  position: relative;
+  overflow: hidden;
+}
+.calc-modal form button[type="submit"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.28) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: toss-shine 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes toss-shine {
+  0%, 55% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .calc-modal form button[type="submit"]::after { animation: none; }
+}
+
 /* ── 상품 제목 (앱 타이틀·계산기 이름) ── */
 .toss-title {
   font-size: 28px;

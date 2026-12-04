@@ -13,6 +13,9 @@ import MenuItem from './components/MenuItem';
 import type { MenuCategory } from './types';
 import InfoModal from './components/InfoModal';
 import HookAudioButton from './components/HookAudioButton';
+import { BlurFade } from './components/magicui/blur-fade';
+import { NumberTicker } from './components/magicui/number-ticker';
+import { GridPattern } from './components/magicui/grid-pattern';
 import './index.css'; // Add this line to import the main CSS
 
 // TypeScript declaration for the Kakao SDK
@@ -267,12 +270,14 @@ function App() {
       `}</style>
       <div className="bg-[#f6f6f4] min-h-screen text-[#1c1c1e]">
         <div className="max-w-3xl mx-auto p-4 sm:p-6">
-            <header className="text-center pt-4 pb-8 sm:pt-6 sm:pb-10">
+            <header className="relative text-center pt-4 pb-8 sm:pt-6 sm:pb-10 overflow-hidden">
+                <GridPattern width={28} height={28} className="text-slate-300/40" />
+                <div className="relative">
                 <h1 className="toss-title text-[#2a3b4d]">
                     소득세 계산기 허브
                 </h1>
                 <p className="mt-3 text-[15px] text-gray-500">
-                    32가지 세금·급여 계산을 한 곳에서, 가입 없이 바로 계산해보세요.
+                    <NumberTicker value={32} className="font-bold text-gray-700" />가지 세금·급여 계산을 한 곳에서, 가입 없이 바로 계산해보세요.
                 </p>
                 <div className="mt-3 flex justify-center">
                     <HookAudioButton hookId="app-title" />
@@ -300,11 +305,13 @@ function App() {
                         </button>
                     )}
                 </div>
+                </div>
             </header>
             
             <div className="flex flex-col gap-8 pt-6">
                 <main className="w-full">
                     {normalizedQuery ? (
+                        <BlurFade inView delay={0.05}>
                         <section>
                             <h2 className="toss-section-title text-gray-800 mb-4 pb-2 border-b-2 border-gray-200">
                                 검색 결과 {searchResults.length}개
@@ -321,10 +328,12 @@ function App() {
                                 </p>
                             )}
                         </section>
+                        </BlurFade>
                     ) : (
                         <>
                             {recentIds.length > 0 && (
-                                <section className="mb-8">
+                                <BlurFade inView delay={0.05} className="mb-8">
+                                <section>
                                     <h2 className="toss-section-title text-gray-800 mb-4 pb-2 border-b-2 border-gray-200">
                                         최근 사용
                                     </h2>
@@ -336,6 +345,7 @@ function App() {
                                         })}
                                     </div>
                                 </section>
+                                </BlurFade>
                             )}
                             <MenuDisplay
                                 categories={menuCategories}
@@ -348,6 +358,7 @@ function App() {
                 </main>
             </div>
             
+            <BlurFade inView delay={0.1}>
             <footer className="w-full text-center mt-auto pt-12 pb-6">
                 <div className="flex justify-center gap-5 mb-3">
                     <button onClick={() => handleOpenInfoModal('About Us', aboutUsContent)} className="text-xs text-gray-500 hover:text-gray-800 transition-colors">
@@ -365,6 +376,7 @@ function App() {
                 </div>
                 <p className="text-xs text-gray-400">© {new Date().getFullYear()} 소득세 계산기 허브</p>
             </footer>
+            </BlurFade>
         </div>
       </div>
       <CalculatorModal
