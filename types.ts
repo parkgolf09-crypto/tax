@@ -22,19 +22,3 @@ export interface SocialLinkData {
   hoverColor: string;
 }
 
-export interface SanityPost {
-  _id: string;
-  title: string;
-  slug: {
-    current: string;
-  };
-  mainImage?: {
-    asset: {
-      _ref: string;
-      _type: 'reference';
-    };
-  };
-  body: any[]; // Portable Text
-  publishedAt: string;
-  excerpt?: string;
-}

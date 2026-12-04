@@ -11,13 +11,10 @@ import {
   DismissalNoticeAllowanceIcon, AnnualLeaveIcon, AnnualLeaveAllowanceIcon, WeeklyHolidayAllowanceIcon,
   MaternityLeaveIcon, ParentalLeaveIcon, SalaryConverterIcon
 } from './components/Icons';
-import EmbedInstructions from './components/EmbedInstructions';
 import MenuDisplay from './components/MenuDisplay';
 import MenuItem from './components/MenuItem';
 import type { MenuCategory } from './types';
 import InfoModal from './components/InfoModal';
-import BlogModal from './components/BlogModal';
-import ScheduledPostUploader from './components/ScheduledPostUploader';
 import HookAudioButton from './components/HookAudioButton';
 import './index.css'; // Add this line to import the main CSS
 
@@ -107,8 +104,7 @@ function App() {
     }
   });
   
-  const [isBlogOpen, setIsBlogOpen] = useState(false);
-  const [isAdminMode, setIsAdminMode] = useState(false);
+  const isAdminMode = false;
 
   const [infoModal, setInfoModal] = useState<{
     isOpen: boolean;
@@ -138,9 +134,6 @@ function App() {
   };
 
   useEffect(() => {
-    const queryParams = new URLSearchParams(window.location.search);
-    setIsAdminMode(queryParams.get('admin') === 'true');
-
     if (window.Kakao && !window.Kakao.isInitialized()) {
       try {
         // TODO: 아래 'YOUR_JAVASCRIPT_APP_KEY'를 실제 카카오톡 JavaScript 앱 키로 교체해야 공유 기능이 정상 작동합니다.
@@ -223,25 +216,8 @@ function App() {
           z-index: 20;
         }
       `}</style>
-      <div className="bg-green-50 min-h-screen text-[#2a3b4d]">
+      <div className="bg-[#f6f6f4] min-h-screen text-[#1c1c1e]">
         <div className="max-w-3xl mx-auto p-4 sm:p-6">
-            <nav className="flex justify-end items-center gap-4 mb-4 border-b pb-2">
-                <button 
-                    onClick={() => setIsBlogOpen(true)}
-                    className="text-sm font-semibold text-white bg-red-600 px-3 py-1.5 rounded-md hover:bg-red-700 transition-all shadow-sm"
-                >
-                    블로그
-                </button>
-                <button onClick={() => handleOpenInfoModal('About Us', aboutUsContent)} className="text-sm font-medium text-gray-600 hover:text-red-600 transition-colors">
-                    About Us
-                </button>
-                <button onClick={() => handleOpenInfoModal('Contact Us', contactUsContent)} className="text-sm font-medium text-gray-600 hover:text-red-600 transition-colors">
-                    Contact Us
-                </button>
-                <button onClick={() => handleOpenInfoModal('Privacy Policy', privacyPolicyContent)} className="text-sm font-medium text-gray-600 hover:text-red-600 transition-colors">
-                    Privacy Policy
-                </button>
-            </nav>
             <header className="text-center pt-4 pb-8 sm:pt-6 sm:pb-10">
                 <h1 className="toss-title text-[#2a3b4d]">
                     소득세 계산기 허브
@@ -253,9 +229,6 @@ function App() {
                     <HookAudioButton hookId="app-title" />
                 </div>
             </header>
-            
-            {isAdminMode && <ScheduledPostUploader />}
-            {isAdminMode && <EmbedInstructions isAdminMode={isAdminMode} />}
             
             <div className="flex flex-col gap-8 pt-6">
                 <main className="w-full">
@@ -282,8 +255,19 @@ function App() {
                 </main>
             </div>
             
-            <footer className="w-full text-center mt-auto pt-16 pb-4">
-                <p className="text-xs text-gray-400">© {new Date().getFullYear()} 소득세 계산기</p>
+            <footer className="w-full text-center mt-auto pt-12 pb-6">
+                <div className="flex justify-center gap-5 mb-3">
+                    <button onClick={() => handleOpenInfoModal('About Us', aboutUsContent)} className="text-xs text-gray-500 hover:text-gray-800 transition-colors">
+                        소개
+                    </button>
+                    <button onClick={() => handleOpenInfoModal('Contact Us', contactUsContent)} className="text-xs text-gray-500 hover:text-gray-800 transition-colors">
+                        문의
+                    </button>
+                    <button onClick={() => handleOpenInfoModal('Privacy Policy', privacyPolicyContent)} className="text-xs text-gray-500 hover:text-gray-800 transition-colors">
+                        개인정보처리방침
+                    </button>
+                </div>
+                <p className="text-xs text-gray-400">© {new Date().getFullYear()} 소득세 계산기 허브</p>
             </footer>
         </div>
       </div>
@@ -294,17 +278,13 @@ function App() {
         isAdminMode={isAdminMode}
         adSlot={AD_SLOT_CONTENT}
       />
-       <InfoModal
+      <InfoModal
         isOpen={infoModal.isOpen}
         onClose={handleCloseInfoModal}
         title={infoModal.title}
       >
         {infoModal.content}
       </InfoModal>
-      <BlogModal 
-        isOpen={isBlogOpen}
-        onClose={() => setIsBlogOpen(false)}
-      />
     </>
   );
 }

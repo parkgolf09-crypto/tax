@@ -17,10 +17,10 @@ const MenuItem: React.FC<MenuItemProps> = ({ item, onItemClick }) => {
 
   return (
     <div 
-      className={`group relative bg-gray-50 hover:bg-gray-100 p-4 rounded-xl transition-all duration-300 ease-in-out flex flex-col items-center justify-center aspect-square border border-gray-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2
+      className={`group relative bg-white hover:bg-gray-50 p-4 rounded-2xl transition-all duration-200 ease-out flex flex-col items-center justify-center aspect-square border border-gray-200/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2
         ${isDisabled 
           ? 'cursor-not-allowed opacity-60' 
-          : 'cursor-pointer hover:shadow-xl hover:shadow-amber-400/50 hover:-translate-y-1 active:scale-95 active:shadow-2xl active:shadow-amber-400/70'
+          : 'cursor-pointer hover:border-gray-300 hover:shadow-md active:scale-[0.98]'
         }`}
       onClick={handleClick}
       role="button"
@@ -29,20 +29,13 @@ const MenuItem: React.FC<MenuItemProps> = ({ item, onItemClick }) => {
       aria-label={`${item.label} 계산기`}
       aria-disabled={isDisabled}
     >
-      {!isDisabled && (
-        <>
-          <span className="sparkle" style={{ top: '15%', left: '15%', animationDelay: '0s' }}></span>
-          <span className="sparkle" style={{ top: '80%', left: '70%', animationDelay: '0.8s' }}></span>
-          <span className="sparkle" style={{ top: '40%', left: '90%', animationDelay: '1.6s' }}></span>
-        </>
-      )}
       {item.badge && (
         <span className="absolute top-1 right-1 bg-gray-700 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-md z-10">
           {item.badge}
         </span>
       )}
-      <div className={`w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center mb-2 transition-all duration-300 ease-in-out ${!isDisabled ? 'group-hover:scale-110' : ''} ${item.color}`}>
-        <div className={`w-11 h-11 sm:w-12 sm:h-12 text-white transition-transform duration-300 ease-in-out ${!isDisabled ? 'group-hover:-rotate-6' : ''}`}>
+      <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-2 transition-transform duration-200 ${!isDisabled ? 'group-hover:scale-105' : ''} ${item.color}`}>
+        <div className="w-8 h-8 text-white">
           {item.icon}
         </div>
       </div>
