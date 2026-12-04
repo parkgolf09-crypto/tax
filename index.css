@@ -40,7 +40,7 @@ body {
 .calc-modal textarea {
   min-height: 50px;
   font-size: 16px;
-  border-radius: 12px;
+  border-radius: 8px;
   border-color: #d1d5db;
 }
 .calc-modal input:focus,
@@ -64,7 +64,7 @@ body {
   min-height: 56px;
   font-size: 17px;
   font-weight: 700;
-  border-radius: 14px !important;
+  border-radius: 8px !important;
   box-shadow: 0 10px 24px rgba(37, 99, 235, 0.35);
   margin-top: 12px;
 }

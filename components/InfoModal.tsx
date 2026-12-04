@@ -1,6 +1,6 @@
 
 import React, { useEffect, useRef } from 'react';
-import { CloseIcon } from './Icons';
+import { X } from '@phosphor-icons/react';
 
 interface InfoModalProps {
   isOpen: boolean;
@@ -52,7 +52,7 @@ const InfoModal: React.FC<InfoModalProps> = ({ isOpen, onClose, title, children 
             className="p-2 text-gray-500 hover:text-gray-800 rounded-full hover:bg-gray-100 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
             aria-label="닫기"
           >
-            <CloseIcon />
+            <X size={20} weight="bold" />
           </button>
         </header>
         <main className="p-6 overflow-y-auto">

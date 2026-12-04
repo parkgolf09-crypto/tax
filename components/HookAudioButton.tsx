@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { SpeakerHigh, SpeakerSlash } from '@phosphor-icons/react';
 import hooks from '../tts-hooks.json';
 
 interface HookAudioButtonProps {
@@ -88,9 +89,7 @@ const HookAudioButton: React.FC<HookAudioButtonProps> = ({ hookId, className = '
             <span className="w-[3px] bg-white rounded-sm animate-pulse" style={{ height: '45%', animationDelay: '0.3s' }} />
           </span>
         ) : (
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z" />
-          </svg>
+          <SpeakerHigh size={13} weight="fill" aria-hidden />
         )}
         {playing ? '듣는 중' : '멘트 듣기'}
       </button>
@@ -102,13 +101,9 @@ const HookAudioButton: React.FC<HookAudioButtonProps> = ({ hookId, className = '
         title={muted ? '멘트 음성 켜기' : '멘트 음성 끄기'}
       >
         {muted ? (
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-            <path d="M3 9v6h4l5 5V4L7 9H3zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4-2.7-2.7z" />
-          </svg>
+          <SpeakerSlash size={14} weight="bold" aria-hidden />
         ) : (
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z" />
-          </svg>
+          <SpeakerHigh size={14} weight="bold" aria-hidden />
         )}
       </button>
     </span>

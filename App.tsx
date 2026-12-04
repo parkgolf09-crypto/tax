@@ -3,11 +3,12 @@ import React, { useState, useEffect, ReactNode } from 'react';
 import type { MenuItemData } from './types';
 import CalculatorModal from './components/CalculatorModal';
 import {
-  Receipt, ShieldCheck, Building2, ClipboardList, TriangleAlert, TrendingUp, Home, PiggyBank,
-  Coins, Landmark, Percent, HandCoins, Store, Shapes, HardHat, Tags, HeartPulse, Wallet, Banknote,
-  Timer, ArrowLeftRight, Scale, Calculator, Vault, UserX, Hourglass, BellOff, Palmtree,
-  CalendarCheck, CalendarDays, Baby, Users
-} from 'lucide-react';
+  Receipt, ShieldCheck, Buildings, ClipboardText, Warning, TrendUp, House, PiggyBank,
+  Coins, Bank, Percent, HandCoins, Storefront, Shapes, HardHat, Tag, Heartbeat, Wallet, Money,
+  Timer, ArrowsLeftRight, Scales, Calculator, Vault, UserMinus, Hourglass, BellSlash, Tree,
+  CalendarCheck, Calendar, Baby, Users, MagnifyingGlass, X, CaretRight
+} from '@phosphor-icons/react';
+import { motion } from 'motion/react';
 import MenuDisplay from './components/MenuDisplay';
 import MenuItem from './components/MenuItem';
 import type { MenuCategory } from './types';
@@ -32,50 +33,50 @@ const AD_SLOT_SIDEBAR = '6695242533'; // [디스플레이,반응형]최상단고
 const AD_SLOT_CONTENT = '2607785722'; // [디스플레이,수평반응형]중간광고
 
 const taxCalculators: MenuItemData[] = [
-  { id: 'earned-income', label: '근로소득세', icon: <Receipt className="w-6 h-6" />, color: 'bg-sky-200' },
-  { id: 'insurance', label: '4대보험', icon: <ShieldCheck className="w-6 h-6" />, color: 'bg-red-200' },
-  { id: 'corporate', label: '법인세', icon: <Building2 className="w-6 h-6" />, color: 'bg-slate-300' },
-  { id: 'comprehensive-income', label: '종합소득세', icon: <ClipboardList className="w-6 h-6" />, color: 'bg-teal-200' },
-  { id: 'comprehensive-income-surtax', label: '종합소득세 가산세', icon: <TriangleAlert className="w-6 h-6" />, color: 'bg-amber-200' },
-  { id: 'stock-transfer', label: '주식 양도소득세', icon: <TrendingUp className="w-6 h-6" />, color: 'bg-lime-200' },
-  { id: 'capital-gains', label: '양도소득세', icon: <Home className="w-6 h-6" />, color: 'bg-indigo-200' },
-  { id: 'severance-income-tax', label: '퇴직소득세', icon: <PiggyBank className="w-6 h-6" />, color: 'bg-rose-200' },
-  { id: 'pension-income', label: '연금소득세', icon: <Coins className="w-6 h-6" />, color: 'bg-pink-200' },
-  { id: 'financial-income', label: '금융소득 종합과세', icon: <Landmark className="w-6 h-6" />, color: 'bg-purple-200' },
-  { id: 'interest-income', label: '이자소득세', icon: <Percent className="w-6 h-6" />, color: 'bg-orange-200' },
-  { id: 'dividend-income', label: '배당소득세', icon: <HandCoins className="w-6 h-6" />, color: 'bg-yellow-200' },
-  { id: 'business-income', label: '사업소득세', icon: <Store className="w-6 h-6" />, color: 'bg-cyan-200' },
-  { id: 'other-income', label: '기타소득세', icon: <Shapes className="w-6 h-6" />, color: 'bg-fuchsia-200' },
-  { id: 'daily-worker', label: '일용직소득세', icon: <HardHat className="w-6 h-6" />, color: 'bg-stone-300' },
-  { id: 'industry-code', label: '업종코드 조회', icon: <Tags className="w-6 h-6" />, color: 'bg-blue-200' },
-  { id: 'health-insurance', label: '지역가입자 건강보험료', icon: <HeartPulse className="w-6 h-6" />, color: 'bg-emerald-200' },
+  { id: 'earned-income', label: '근로소득세', icon: <Receipt size={24} />, color: 'bg-sky-200' },
+  { id: 'insurance', label: '4대보험', icon: <ShieldCheck size={24} />, color: 'bg-red-200' },
+  { id: 'corporate', label: '법인세', icon: <Buildings size={24} />, color: 'bg-slate-300' },
+  { id: 'comprehensive-income', label: '종합소득세', icon: <ClipboardText size={24} />, color: 'bg-teal-200' },
+  { id: 'comprehensive-income-surtax', label: '종합소득세 가산세', icon: <Warning size={24} />, color: 'bg-amber-200' },
+  { id: 'stock-transfer', label: '주식 양도소득세', icon: <TrendUp size={24} />, color: 'bg-lime-200' },
+  { id: 'capital-gains', label: '양도소득세', icon: <House size={24} />, color: 'bg-indigo-200' },
+  { id: 'severance-income-tax', label: '퇴직소득세', icon: <PiggyBank size={24} />, color: 'bg-rose-200' },
+  { id: 'pension-income', label: '연금소득세', icon: <Coins size={24} />, color: 'bg-pink-200' },
+  { id: 'financial-income', label: '금융소득 종합과세', icon: <Bank size={24} />, color: 'bg-purple-200' },
+  { id: 'interest-income', label: '이자소득세', icon: <Percent size={24} />, color: 'bg-orange-200' },
+  { id: 'dividend-income', label: '배당소득세', icon: <HandCoins size={24} />, color: 'bg-yellow-200' },
+  { id: 'business-income', label: '사업소득세', icon: <Storefront size={24} />, color: 'bg-cyan-200' },
+  { id: 'other-income', label: '기타소득세', icon: <Shapes size={24} />, color: 'bg-fuchsia-200' },
+  { id: 'daily-worker', label: '일용직소득세', icon: <HardHat size={24} />, color: 'bg-stone-300' },
+  { id: 'industry-code', label: '업종코드 조회', icon: <Tag size={24} />, color: 'bg-blue-200' },
+  { id: 'health-insurance', label: '지역가입자 건강보험료', icon: <Heartbeat size={24} />, color: 'bg-emerald-200' },
 ];
 
 const workCalculators: MenuItemData[] = [
-    { id: 'salary-calculation', label: '연봉 계산기', icon: <Wallet className="w-6 h-6" />, color: 'bg-slate-300' },
-    { id: 'monthly-wage', label: '월급 계산기', icon: <Banknote className="w-6 h-6" />, color: 'bg-sky-300' },
-    { id: 'hourly-wage', label: '시급 계산기', icon: <Timer className="w-6 h-6" />, color: 'bg-indigo-300' },
-    { id: 'salary-converter', label: '연봉/시급 변환', icon: <ArrowLeftRight className="w-6 h-6" />, color: 'bg-orange-200' },
-    { id: 'labor-calculation', label: '통상임금 계산기', icon: <Scale className="w-6 h-6" />, color: 'bg-emerald-300' },
-    { id: 'average-wage', label: '평균임금 계산기', icon: <Calculator className="w-6 h-6" />, color: 'bg-rose-300' },
+    { id: 'salary-calculation', label: '연봉 계산기', icon: <Wallet size={24} />, color: 'bg-slate-300' },
+    { id: 'monthly-wage', label: '월급 계산기', icon: <Money size={24} />, color: 'bg-sky-300' },
+    { id: 'hourly-wage', label: '시급 계산기', icon: <Timer size={24} />, color: 'bg-indigo-300' },
+    { id: 'salary-converter', label: '연봉/시급 변환', icon: <ArrowsLeftRight size={24} />, color: 'bg-orange-200' },
+    { id: 'labor-calculation', label: '통상임금 계산기', icon: <Scales size={24} />, color: 'bg-emerald-300' },
+    { id: 'average-wage', label: '평균임금 계산기', icon: <Calculator size={24} />, color: 'bg-rose-300' },
 ];
 
 const severanceCalculators: MenuItemData[] = [
-    { id: 'severance-pay-calc', label: '퇴직금 계산기', icon: <Vault className="w-6 h-6" />, color: 'bg-amber-300' },
-    { id: 'unemployment-benefits', label: '실업급여 계산기', icon: <UserX className="w-6 h-6" />, color: 'bg-cyan-300' },
-    { id: 'shutdown-allowance', label: '휴업수당 계산기', icon: <Hourglass className="w-6 h-6" />, color: 'bg-pink-300' },
-    { id: 'dismissal-notice-allowance', label: '해고예고수당 계산기', icon: <BellOff className="w-6 h-6" />, color: 'bg-yellow-300' },
+    { id: 'severance-pay-calc', label: '퇴직금 계산기', icon: <Vault size={24} />, color: 'bg-amber-300' },
+    { id: 'unemployment-benefits', label: '실업급여 계산기', icon: <UserMinus size={24} />, color: 'bg-cyan-300' },
+    { id: 'shutdown-allowance', label: '휴업수당 계산기', icon: <Hourglass size={24} />, color: 'bg-pink-300' },
+    { id: 'dismissal-notice-allowance', label: '해고예고수당 계산기', icon: <BellSlash size={24} />, color: 'bg-yellow-300' },
 ];
 
 const leaveCalculators: MenuItemData[] = [
-    { id: 'annual-leave', label: '연차 계산기', icon: <Palmtree className="w-6 h-6" />, color: 'bg-teal-300' },
-    { id: 'annual-leave-allowance', label: '연차수당 계산기', icon: <CalendarCheck className="w-6 h-6" />, color: 'bg-blue-300' },
-    { id: 'weekly-holiday-allowance', label: '주휴수당 계산기', icon: <CalendarDays className="w-6 h-6" />, color: 'bg-green-300' },
+    { id: 'annual-leave', label: '연차 계산기', icon: <Tree size={24} />, color: 'bg-teal-300' },
+    { id: 'annual-leave-allowance', label: '연차수당 계산기', icon: <CalendarCheck size={24} />, color: 'bg-blue-300' },
+    { id: 'weekly-holiday-allowance', label: '주휴수당 계산기', icon: <Calendar size={24} />, color: 'bg-green-300' },
 ];
 
 const childcareCalculators: MenuItemData[] = [
-    { id: 'maternity-leave', label: '출산휴가급여 계산기', icon: <Baby className="w-6 h-6" />, color: 'bg-red-300' },
-    { id: 'parental-leave', label: '육아휴직급여 계산기', icon: <Users className="w-6 h-6" />, color: 'bg-purple-300' },
+    { id: 'maternity-leave', label: '출산휴가급여 계산기', icon: <Baby size={24} />, color: 'bg-red-300' },
+    { id: 'parental-leave', label: '육아휴직급여 계산기', icon: <Users size={24} />, color: 'bg-purple-300' },
 ];
 
 
@@ -86,6 +87,42 @@ const menuCategories: MenuCategory[] = [
     { title: "휴가/휴직 관련 계산기", items: leaveCalculators },
     { title: "육아 관련 계산기", items: childcareCalculators },
 ];
+
+const HERO_BRICKS = [
+  { h: 16, c: '#c9d8f7' },
+  { h: 24, c: '#9dbbf2' },
+  { h: 34, c: '#6d9bee' },
+  { h: 46, c: '#3f7af0' },
+  { h: 60, c: '#2563eb' },
+];
+
+function BlockStack() {
+  return (
+    <div className="mt-7 mb-1 flex items-end justify-center gap-2" aria-hidden="true">
+      {HERO_BRICKS.map((b, i) => (
+        <motion.div
+          key={i}
+          initial={{ scaleY: 0, opacity: 0 }}
+          animate={{ scaleY: 1, opacity: 1 }}
+          transition={{ type: 'spring', stiffness: 420, damping: 34, delay: 0.2 + i * 0.07 }}
+          style={{
+            height: b.h,
+            width: 46,
+            backgroundColor: b.c,
+            transformOrigin: 'bottom',
+            boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.4), 0 3px 8px rgba(37,99,235,0.18)',
+          }}
+          className="relative rounded-t-[5px] rounded-b-[3px]"
+        >
+          <span className="absolute -top-[6px] left-1/2 flex -translate-x-1/2 gap-[7px]">
+            <i className="block h-[6px] w-[12px] rounded-t-[3px]" style={{ backgroundColor: b.c }} />
+            <i className="block h-[6px] w-[12px] rounded-t-[3px]" style={{ backgroundColor: b.c }} />
+          </span>
+        </motion.div>
+      ))}
+    </div>
+  );
+}
 
 const RECENT_KEY = 'taxhub-recent';
 const MAX_RECENT = 6;
@@ -279,13 +316,12 @@ function App() {
                 <p className="mt-3 text-[15px] text-gray-500">
                     <NumberTicker value={32} className="font-bold text-gray-700" />가지 세금·급여 계산을 한 곳에서, 가입 없이 바로 계산해보세요.
                 </p>
+                <BlockStack />
                 <div className="mt-3 flex justify-center">
                     <HookAudioButton hookId="app-title" />
                 </div>
                 <div className="mt-5 relative max-w-sm mx-auto">
-                    <svg className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden>
-                        <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
-                    </svg>
+                    <MagnifyingGlass size={16} weight="bold" className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
                     <input
                         type="search"
                         value={searchQuery}
@@ -301,7 +337,7 @@ function App() {
                             aria-label="검색어 지우기"
                             className="absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 flex items-center justify-center rounded-full text-gray-400 hover:text-gray-600 hover:bg-gray-100"
                         >
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden><path d="M6 6l12 12M18 6L6 18" /></svg>
+                            <X size={14} weight="bold" />
                         </button>
                     )}
                 </div>
@@ -324,6 +360,7 @@ function App() {
                                 </div>
                             ) : (
                                 <p className="text-center text-gray-500 py-10 text-[15px]">
+                                    <MagnifyingGlass size={28} weight="regular" className="mx-auto mb-2 text-gray-300" />
                                     "{searchQuery}"에 맞는 계산기가 없습니다.
                                 </p>
                             )}
