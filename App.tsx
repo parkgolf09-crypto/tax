@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect, ReactNode } from 'react';
+import React, { useState, useEffect, useRef, ReactNode } from 'react';
 import type { MenuItemData } from './types';
 import CalculatorModal from './components/CalculatorModal';
 import { MagnifyingGlass, X } from '@phosphor-icons/react';
@@ -12,6 +12,7 @@ import InfoModal from './components/InfoModal';
 import HookAudioButton from './components/HookAudioButton';
 import { BlurFade } from './components/magicui/blur-fade';
 import { isInTossApp } from './utils/toss';
+import { initTossAds, attachHomeBanner, preloadInterstitial, showInterstitialOnExit } from './utils/ads';
 import { NumberTicker } from './components/magicui/number-ticker';
 import { GridPattern } from './components/magicui/grid-pattern';
 import './index.css'; // Add this line to import the main CSS
@@ -151,6 +152,7 @@ function App() {
 
   const [searchQuery, setSearchQuery] = useState('');
   const [blogOpen, setBlogOpen] = useState(false);
+  const bannerRef = useRef<HTMLDivElement>(null);
   const allItems = menuCategories.flatMap((c) => c.items);
   const normalizedQuery = searchQuery.trim().toLowerCase();
   const searchResults = normalizedQuery
@@ -169,6 +171,7 @@ function App() {
   
   const handleCloseModal = () => {
     setModalState({ isOpen: false, calculator: null });
+    showInterstitialOnExit();
   };
 
   const handleOpenInfoModal = (title: string, content: ReactNode) => {
@@ -184,6 +187,14 @@ function App() {
     if (!calcId) return;
     const item = allItems.find((i) => i.id === calcId);
     if (item) setModalState({ isOpen: true, calculator: item });
+  }, []);
+
+  // 인앱 광고 초기화 + 홈 배너 부착 + 전면 광고 프리로드 (토스 앱에서만 동작)
+  useEffect(() => {
+    initTossAds();
+    preloadInterstitial();
+    const banner = attachHomeBanner(bannerRef.current);
+    return () => banner?.destroy();
   }, []);
 
   useEffect(() => {
@@ -403,7 +414,11 @@ function App() {
                     )}
                 </main>
             </div>
-            
+
+            {isInTossApp() && (
+                <div ref={bannerRef} className="w-full mt-8" style={{ minHeight: 102 }} />
+            )}
+
             <BlurFade inView delay={0.1}>
             <footer className="w-full text-center mt-auto pt-12 pb-6">
                 <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 mb-3">
