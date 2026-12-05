@@ -148,4 +148,33 @@ ${urls.map((u) => `  <url><loc>${u.loc}</loc><priority>${u.pri}</priority></url>
 `;
 writeFileSync(join(root, 'public', 'sitemap.xml'), sitemap);
 
+// llms.txt — LLM 인용/학습용 사이트 요약 (글 추가 시 자동 갱신)
+const catOrder = ['연말정산', '급여·실수령', '퇴직·이직', '세금신고'];
+const llmsLines = [
+  '# 소득세 계산기 허브 (Tax Calculator Hub)',
+  '',
+  '> 한국의 세금·급여 계산을 한 곳에서 제공하는 무료 웹 서비스. 연봉·실수령액, 퇴직금, 4대보험, 연차수당, 주휴수당, 실업급여, 종합소득세 등 30여 종의 계산기를 제공하며, 세금·급여 관련 실무 가이드를 블로그로 연재한다. 토스 미니앱(앱인토스)으로도 서비스된다.',
+  '',
+  '## 주요 페이지',
+  '',
+  `- 홈(계산기 모음): ${SITE}/`,
+  `- 블로그: ${SITE}/blog/`,
+  `- 서비스 소개: ${SITE}/about`,
+  `- 이용 가이드: ${SITE}/guide.html`,
+  `- 고객센터: ${SITE}/contact.html`,
+  `- 개인정보처리방침: ${SITE}/privacy.html`,
+  `- 이용약관: ${SITE}/terms.html`,
+  `- 환불·취소 정책: ${SITE}/refunds.html`,
+  '',
+];
+for (const c of catOrder.filter((c) => categories.includes(c)).concat(categories.filter((c) => !catOrder.includes(c)))) {
+  const list = posts.filter((p) => p.category === c);
+  if (!list.length) continue;
+  llmsLines.push(`### ${c}`, '');
+  for (const p of list) llmsLines.push(`- ${p.title}: ${SITE}/blog/${p.slug}`);
+  llmsLines.push('');
+}
+llmsLines.push('## 참고', '', '- 모든 계산 결과는 참고용 추정치이며, 실제 세액·급여는 공단·세무서 기준과 다를 수 있다.', '- 문의: mobfas.kotra@gmail.com', '');
+writeFileSync(join(root, 'public', 'llms.txt'), llmsLines.join('\n'));
+
 console.log(`blog pages generated: ${posts.length + 1 + categories.length} (index + ${categories.length} categories + ${posts.length} posts)`);
