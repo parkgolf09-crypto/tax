@@ -1,14 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>/</loc><priority>1.0</priority></url>
-  <url><loc>/about.html</loc><priority>0.6</priority></url>
-  <url><loc>/contact.html</loc><priority>0.5</priority></url>
-  <url><loc>/guide.html</loc><priority>0.8</priority></url>
-  <url><loc>/blog/index.html</loc><priority>0.7</priority></url>
-  <url><loc>/blog/year-end-tax-refund-guide.html</loc><priority>0.7</priority></url>
-  <url><loc>/blog/take-home-pay-calculation.html</loc><priority>0.7</priority></url>
-  <url><loc>/blog/severance-unemployment-benefits.html</loc><priority>0.7</priority></url>
-  <url><loc>/privacy.html</loc><priority>0.3</priority></url>
-  <url><loc>/terms.html</loc><priority>0.3</priority></url>
-  <url><loc>/refunds.html</loc><priority>0.3</priority></url>
+  <url><loc>https://tax.tossquiz.com/</loc><priority>1.0</priority></url>
+  <url><loc>https://tax.tossquiz.com/about.html</loc><priority>0.6</priority></url>
+  <url><loc>https://tax.tossquiz.com/contact.html</loc><priority>0.6</priority></url>
+  <url><loc>https://tax.tossquiz.com/guide.html</loc><priority>0.8</priority></url>
+  <url><loc>https://tax.tossquiz.com/blog/index.html</loc><priority>0.8</priority></url>
+  <url><loc>https://tax.tossquiz.com/privacy.html</loc><priority>0.6</priority></url>
+  <url><loc>https://tax.tossquiz.com/terms.html</loc><priority>0.6</priority></url>
+  <url><loc>https://tax.tossquiz.com/refunds.html</loc><priority>0.6</priority></url>
+  <url><loc>https://tax.tossquiz.com/blog/year-end-tax-refund-guide.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tax.tossquiz.com/blog/take-home-pay-calculation.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tax.tossquiz.com/blog/severance-unemployment-benefits.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tax.tossquiz.com/blog/unemployment-benefits-calculation.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tax.tossquiz.com/blog/severance-pay-calculation.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tax.tossquiz.com/blog/annual-leave-allowance.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tax.tossquiz.com/blog/freelance-3-3-tax.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tax.tossquiz.com/blog/weekly-holiday-allowance.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tax.tossquiz.com/blog/four-insurances-calculation.html</loc><priority>0.7</priority></url>
+  <url><loc>https://tax.tossquiz.com/blog/category/%EC%97%B0%EB%A7%90%EC%A0%95%EC%82%B0.html</loc><priority>0.5</priority></url>
+  <url><loc>https://tax.tossquiz.com/blog/category/%EA%B8%89%EC%97%AC%C2%B7%EC%8B%A4%EC%88%98%EB%A0%B9.html</loc><priority>0.5</priority></url>
+  <url><loc>https://tax.tossquiz.com/blog/category/%ED%87%B4%EC%A7%81%C2%B7%EC%9D%B4%EC%A7%81.html</loc><priority>0.5</priority></url>
+  <url><loc>https://tax.tossquiz.com/blog/category/%EC%84%B8%EA%B8%88%EC%8B%A0%EA%B3%A0.html</loc><priority>0.5</priority></url>
 </urlset>

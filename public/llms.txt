@@ -1,0 +1,38 @@
+# 소득세 계산기 허브 (Tax Calculator Hub)
+
+> 한국의 세금·급여 계산을 한 곳에서 제공하는 무료 웹 서비스. 연봉·실수령액, 퇴직금, 4대보험, 연차수당, 주휴수당, 실업급여, 종합소득세 등 30여 종의 계산기를 제공하며, 세금·급여 관련 실무 가이드를 블로그로 연재한다. 토스 미니앱(앱인토스)으로도 서비스된다.
+
+## 주요 페이지
+
+- 홈(계산기 모음): https://tax.tossquiz.com/
+- 블로그: https://tax.tossquiz.com/blog/index.html
+- 서비스 소개: https://tax.tossquiz.com/about.html
+- 이용 가이드: https://tax.tossquiz.com/guide.html
+- 고객센터: https://tax.tossquiz.com/contact.html
+- 개인정보처리방침: https://tax.tossquiz.com/privacy.html
+- 이용약관: https://tax.tossquiz.com/terms.html
+- 환불·취소 정책: https://tax.tossquiz.com/refunds.html
+
+## 블로그 글 (카테고리별)
+
+### 연말정산
+- 연말정산 환급금, 얼마나 받을 수 있을까? 공제 항목 총정리: https://tax.tossquiz.com/blog/year-end-tax-refund-guide.html
+
+### 급여·실수령
+- 월급 실수령액 계산 방법 완전 정리 (4대보험·세금 구조): https://tax.tossquiz.com/blog/take-home-pay-calculation.html
+- 연차수당 계산 방법: 미사용 연차, 통상임금의 1.25배?: https://tax.tossquiz.com/blog/annual-leave-allowance.html
+- 주휴수당 계산법: 주 15시간 근무하면 무조건 받을 수 있는 돈: https://tax.tossquiz.com/blog/weekly-holiday-allowance.html
+- 4대보험료 계산 구조: 국민연금·건강보험·고용보험·장기요양: https://tax.tossquiz.com/blog/four-insurances-calculation.html
+
+### 퇴직·이직
+- 퇴직금·실업급여 받기 전에 꼭 확인할 5가지: https://tax.tossquiz.com/blog/severance-unemployment-benefits.html
+- 실업급여 계산 방법 총정리: 일 6만 원의 진실과 수급일수: https://tax.tossquiz.com/blog/unemployment-benefits-calculation.html
+- 퇴직금 계산법 완전 정리: 1일 평균임금부터 IRP·퇴직소득세까지: https://tax.tossquiz.com/blog/severance-pay-calculation.html
+
+### 세금신고
+- 프리랜서 세금 총정리: 3.3% 원천징수부터 종합소득세 신고까지: https://tax.tossquiz.com/blog/freelance-3-3-tax.html
+
+## 참고
+
+- 모든 계산 결과는 참고용 추정치이며, 실제 세액·급여는 공단·세무서 기준과 다를 수 있다.
+- 문의: mobfas.kotra@gmail.com
