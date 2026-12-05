@@ -1,13 +1,12 @@
 
-import React, { useState, useEffect, useRef, ReactNode } from 'react';
-import type { MenuItemData } from './types';
-import CalculatorModal from './components/CalculatorModal';
+import React, { useState, useEffect, useRef, ReactNode, Suspense, lazy } from 'react';
+import type { MenuItemData, MenuCategory } from './types';
+const CalculatorModal = lazy(() => import('./components/CalculatorModal'));
+const BlogModal = lazy(() => import('./components/BlogModal'));
 import { MagnifyingGlass, X } from '@phosphor-icons/react';
 import { motion } from 'motion/react';
 import MenuDisplay from './components/MenuDisplay';
 import MenuItem from './components/MenuItem';
-import BlogModal from './components/BlogModal';
-import type { MenuCategory } from './types';
 import InfoModal from './components/InfoModal';
 import HookAudioButton from './components/HookAudioButton';
 import { BlurFade } from './components/magicui/blur-fade';
@@ -457,6 +456,7 @@ function App() {
             </BlurFade>
         </div>
       </div>
+      <Suspense fallback={null}>
       <CalculatorModal
         isOpen={modalState.isOpen}
         onClose={handleCloseModal}
@@ -464,6 +464,7 @@ function App() {
         isAdminMode={isAdminMode}
         adSlot={AD_SLOT_CONTENT}
       />
+      </Suspense>
       <InfoModal
         isOpen={infoModal.isOpen}
         onClose={handleCloseInfoModal}
@@ -471,7 +472,9 @@ function App() {
       >
         {infoModal.content}
       </InfoModal>
-      <BlogModal isOpen={blogOpen} onClose={() => setBlogOpen(false)} />
+      <Suspense fallback={null}>
+        <BlogModal isOpen={blogOpen} onClose={() => setBlogOpen(false)} />
+      </Suspense>
     </>
   );
 }
