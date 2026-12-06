@@ -1,5 +1,6 @@
 import { TossAds, loadFullScreenAd, showFullScreenAd } from "@apps-in-toss/web-framework";
 import { isInTossApp } from "./toss";
+import { hasAdFree } from "./iap";
 
 /**
  * 앱인토스 인앱 광고 (콘솔 > 수익화 > 인앱 광고 에서 발급된 광고 그룹 ID)
@@ -27,7 +28,7 @@ export function initTossAds(): void {
 
 /** 홈 화면 하단 배너를 부착한다. 지원하지 않으면 null을 반환한다. */
 export function attachHomeBanner(target: HTMLElement | null) {
-  if (!target || !isInTossApp()) return null;
+  if (!target || !isInTossApp() || hasAdFree()) return null;
   if (!TossAds.attachBanner.isSupported()) return null;
   return TossAds.attachBanner(AD_GROUP_BANNER, target, {
     theme: "light",
@@ -57,7 +58,7 @@ function markInterstitialShown() {
 
 /** 전면 광고를 미리 로드한다. 지원하지 않으면 false. */
 export function preloadInterstitial(): boolean {
-  if (!isInTossApp() || !loadFullScreenAd.isSupported() || !canShowInterstitial()) return false;
+  if (!isInTossApp() || hasAdFree() || !loadFullScreenAd.isSupported() || !canShowInterstitial()) return false;
   if (interstitialLoaded) return true;
   interstitialLoaded = true;
   loadFullScreenAd({
@@ -78,7 +79,7 @@ export function preloadInterstitial(): boolean {
  * 세션당 1회만 노출한다.
  */
 export function showInterstitialOnExit(): void {
-  if (!isInTossApp() || !showFullScreenAd.isSupported()) return;
+  if (!isInTossApp() || hasAdFree() || !showFullScreenAd.isSupported()) return;
   if (!canShowInterstitial()) return;
   markInterstitialShown();
   interstitialLoaded = false;

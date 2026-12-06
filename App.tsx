@@ -3,6 +3,7 @@ import React, { useState, useEffect, useRef, ReactNode, Suspense, lazy } from 'r
 import type { MenuItemData, MenuCategory } from './types';
 const CalculatorModal = lazy(() => import('./components/CalculatorModal'));
 const BlogModal = lazy(() => import('./components/BlogModal'));
+const AdFreeModal = lazy(() => import('./components/AdFreeModal'));
 import { MagnifyingGlass, X } from '@phosphor-icons/react';
 import { motion } from 'motion/react';
 import MenuDisplay from './components/MenuDisplay';
@@ -12,6 +13,7 @@ import HookAudioButton from './components/HookAudioButton';
 import { BlurFade } from './components/magicui/blur-fade';
 import { isInTossApp } from './utils/toss';
 import { initTossAds, attachHomeBanner, preloadInterstitial, showInterstitialOnExit } from './utils/ads';
+import { hasAdFree, isAdFreeSupported, recoverAdFreeOrders, subscribeAdFree } from './utils/iap';
 import { NumberTicker } from './components/magicui/number-ticker';
 import { GridPattern } from './components/magicui/grid-pattern';
 import './index.css'; // Add this line to import the main CSS
@@ -151,7 +153,10 @@ function App() {
 
   const [searchQuery, setSearchQuery] = useState('');
   const [blogOpen, setBlogOpen] = useState(false);
+  const [adFreeOpen, setAdFreeOpen] = useState(false);
+  const [adFree, setAdFree] = useState(hasAdFree());
   const bannerRef = useRef<HTMLDivElement>(null);
+  const bannerHandleRef = useRef<{ destroy?: () => void } | null>(null);
   const allItems = menuCategories.flatMap((c) => c.items);
   const normalizedQuery = searchQuery.trim().toLowerCase();
   const searchResults = normalizedQuery
@@ -190,10 +195,25 @@ function App() {
 
   // 인앱 광고 초기화 + 홈 배너 부착 + 전면 광고 프리로드 (토스 앱에서만 동작)
   useEffect(() => {
+    if (!isInTossApp()) return;
     initTossAds();
+    if (hasAdFree()) return;
     preloadInterstitial();
-    const banner = attachHomeBanner(bannerRef.current);
-    return () => banner?.destroy();
+    bannerHandleRef.current = attachHomeBanner(bannerRef.current);
+    return () => {
+      bannerHandleRef.current?.destroy?.();
+      bannerHandleRef.current = null;
+    };
+  }, []);
+
+  // 광고 제거 구매 상태 구독 — 구매 완료 시 배너 제거 + 상태 갱신
+  useEffect(() => {
+    recoverAdFreeOrders();
+    return subscribeAdFree(() => {
+      setAdFree(true);
+      bannerHandleRef.current?.destroy?.();
+      bannerHandleRef.current = null;
+    });
   }, []);
 
   useEffect(() => {
@@ -414,7 +434,7 @@ function App() {
                 </main>
             </div>
 
-            {isInTossApp() && (
+            {isInTossApp() && !adFree && (
                 <div ref={bannerRef} className="w-full mt-8" style={{ minHeight: 102 }} />
             )}
 
@@ -438,6 +458,14 @@ function App() {
                             <button onClick={() => setBlogOpen(true)} className="text-xs text-gray-500 hover:text-gray-800 transition-colors">
                                 블로그
                             </button>
+                            {!adFree && isAdFreeSupported() && (
+                                <button onClick={() => setAdFreeOpen(true)} className="text-xs text-amber-600 hover:text-amber-800 transition-colors font-medium">
+                                    광고 없이 보기
+                                </button>
+                            )}
+                            {adFree && (
+                                <span className="text-xs text-emerald-600 font-medium">광고 제거됨</span>
+                            )}
                         </>
                     ) : (
                         <>
@@ -474,6 +502,9 @@ function App() {
       </InfoModal>
       <Suspense fallback={null}>
         <BlogModal isOpen={blogOpen} onClose={() => setBlogOpen(false)} />
+      </Suspense>
+      <Suspense fallback={null}>
+        <AdFreeModal isOpen={adFreeOpen} onClose={() => setAdFreeOpen(false)} />
       </Suspense>
     </>
   );
