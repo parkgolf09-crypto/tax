@@ -1,7 +1,7 @@
 
 import React, { useEffect, useRef } from 'react';
 import type { MenuItemData } from '../types';
-import { ArrowLeft } from '@phosphor-icons/react';
+import { X } from '@phosphor-icons/react';
 import SalaryCalculatorForm from './SalaryCalculatorForm';
 import MonthlyWageCalculatorForm from './MonthlyWageCalculatorForm';
 import HourlyWageCalculatorForm from './HourlyWageCalculatorForm';
@@ -218,11 +218,10 @@ const CalculatorModal: React.FC<CalculatorModalProps> = ({ isOpen, onClose, calc
             <HookAudioButton hookId={calculator.id} />
           <button 
             onClick={onClose} 
-            className="flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-800 transition-colors px-3 py-1.5 rounded-md hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-            aria-label="뒤로가기"
+            className="flex items-center justify-center text-gray-500 hover:text-gray-800 transition-colors w-9 h-9 rounded-md hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+            aria-label="닫기"
           >
-            <ArrowLeft size={16} weight="bold" />
-            뒤로가기
+            <X size={18} weight="bold" />
           </button>
           </div>
         </header>
